@@ -4,17 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CHAIN - 生存与模仿</title>
+    <!-- 引入现代字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <!-- 引入 marked.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
-        /* 全局样式 - 暗黑机能风 */
+        /* ================= 核心变量 ================= */
         :root {
-            --bg-color: #0a0a0c;
-            --text-main: #e0e0e0;
-            --text-muted: #888;
-            --accent-red: #ff3333;
-            --accent-blue: #00f0ff;
-            --accent-green: #00ff66;
-            --panel-bg: rgba(20, 20, 25, 0.8);
-            --border-color: #333;
+            --bg-base: #05070a;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-cyan: #00e5ff;
+            --accent-red: #ff2a55;
+            --accent-green: #00ff88;
+            
+            --glass-bg: rgba(15, 23, 42, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover: rgba(0, 229, 255, 0.05);
+            
+            --font-title: 'Orbitron', sans-serif;
+            --font-body: 'Inter', -apple-system, sans-serif;
         }
 
         * {
@@ -23,167 +34,730 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg-color);
+            font-family: var(--font-body);
+            background-color: var(--bg-base);
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: repeating-linear-gradient(
-                0deg, transparent, transparent 2px,
-                rgba(255, 255, 255, 0.02) 2px, rgba(255, 255, 255, 0.02) 4px
-            );
+            /* 赛博网格背景 */
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            background-position: center center;
         }
 
-        /* 顶部导航 */
+        /* 径向光晕背景 */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -20vh;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ================= 顶部导航 ================= */
         header {
-            position: fixed; top: 0; width: 100%; padding: 20px 50px;
-            display: flex; justify-content: space-between; align-items: center;
-            background: rgba(10, 10, 12, 0.9); backdrop-filter: blur(5px);
-            border-bottom: 1px solid var(--border-color); z-index: 100;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 7, 10, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 100;
+            transition: all 0.3s ease;
         }
 
-        .logo { font-size: 24px; font-weight: 900; letter-spacing: 2px; color: var(--accent-red); text-shadow: 0 0 10px rgba(255, 51, 51, 0.5); }
-        .version-tag { font-size: 12px; color: var(--accent-blue); border: 1px solid var(--accent-blue); padding: 2px 6px; border-radius: 4px; margin-left: 10px; vertical-align: middle; }
-        nav a { color: var(--text-muted); text-decoration: none; margin-left: 30px; font-size: 14px; transition: color 0.3s; text-transform: uppercase; letter-spacing: 1px; }
-        nav a:hover { color: var(--accent-blue); }
+        .logo-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
 
-        /* 首屏 Hero 区域 */
+        .logo {
+            font-family: var(--font-title);
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-shadow: 0 0 15px rgba(255, 42, 85, 0.6);
+        }
+
+        .version-tag {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 2px 8px;
+            border-radius: 4px;
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2) inset;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 8px var(--accent-cyan);
+        }
+
+        nav a:hover {
+            color: #fff;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ================= 首屏 Hero ================= */
         .hero {
-            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; position: relative; background: radial-gradient(circle at center, #1a1a24 0%, #0a0a0c 100%);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 0 20px;
         }
-        .hero h1 { font-size: 6rem; font-weight: 900; letter-spacing: 10px; margin-bottom: 10px; text-shadow: 3px 0 0 rgba(255, 0, 0, 0.7), -3px 0 0 rgba(0, 255, 255, 0.7); animation: glitch 2s infinite alternate; }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 40px; letter-spacing: 2px; }
-        .cta-button { padding: 15px 40px; font-size: 18px; font-weight: bold; color: #000; background-color: var(--accent-blue); border: none; border-radius: 4px; cursor: pointer; transition: all 0.3s; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0 0 15px rgba(0, 240, 255, 0.4); text-decoration: none; display: inline-block; }
-        .cta-button:hover { background-color: #fff; box-shadow: 0 0 25px rgba(255, 255, 255, 0.8); transform: scale(1.05); }
 
-        /* 内容区块通用样式 */
-        section { padding: 100px 50px; max-width: 1200px; margin: 0 auto; }
-        .section-title { font-size: 2rem; color: var(--accent-blue); margin-bottom: 40px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; display: inline-block; letter-spacing: 2px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card { background: var(--panel-bg); padding: 30px; border: 1px solid var(--border-color); border-left: 4px solid var(--accent-red); transition: transform 0.3s, box-shadow 0.3s; }
-        .card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5); border-left-color: var(--accent-blue); }
-        .card h3 { color: var(--text-main); margin-bottom: 15px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px; }
-        .card p { color: var(--text-muted); font-size: 0.95rem; }
+        .hero h1 {
+            font-family: var(--font-title);
+            font-size: 7rem;
+            font-weight: 900;
+            letter-spacing: 15px;
+            margin-bottom: 20px;
+            color: #fff;
+            /* 赛博故障光晕 */
+            text-shadow: 
+                0 0 20px rgba(255, 42, 85, 0.5),
+                3px 0 0 rgba(255, 42, 85, 0.8), 
+                -3px 0 0 rgba(0, 229, 255, 0.8);
+            animation: glitch 3s infinite alternate;
+        }
 
-        /* 成就列表 */
-        .achieve-list { display: flex; flex-wrap: wrap; gap: 15px; }
-        .achieve-item { background: #111; padding: 10px 20px; border-radius: 4px; border: 1px solid var(--border-color); display: flex; align-items: center; }
-        .rarity-common { color: #aaa; }
-        .rarity-rare { color: #3399ff; }
-        .rarity-epic { color: #cc33ff; }
-        .rarity-mystic { color: #ff9900; }
-        .achieve-name { font-weight: bold; margin-right: 10px; }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            line-height: 1.8;
+        }
+
+        /* 主按钮 */
+        .cta-button {
+            position: relative;
+            padding: 16px 48px;
+            font-family: var(--font-title);
+            font-size: 18px;
+            font-weight: 700;
+            color: #000;
+            background-color: var(--accent-cyan);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            letter-spacing: 2px;
+            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4);
+            overflow: hidden;
+            text-decoration: none;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #fff;
+            box-shadow: 0 0 30px rgba(0, 229, 255, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        /* ================= 内容区块通用 ================= */
+        section {
+            padding: 120px 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 50px;
+            display: inline-block;
+            letter-spacing: 3px;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '// ';
+            color: var(--accent-cyan);
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-cyan), transparent);
+        }
+
+        /* ================= 特性卡片 (玻璃拟态) ================= */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 32px;
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--accent-red);
+            transition: background 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1);
+            background: var(--glass-hover);
+        }
+
+        .card:hover::before {
+            background: var(--accent-cyan);
+            box-shadow: 0 0 15px var(--accent-cyan);
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: #fff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card h3 svg {
+            width: 24px; height: 24px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover h3 svg {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* ================= 成就陈列室 ================= */
+        .achieve-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .achieve-item {
+            background: var(--glass-bg);
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .achieve-item:hover {
+            border-color: var(--accent-cyan);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.1);
+        }
+
+        .achieve-name { font-weight: 700; margin-right: 12px; font-family: var(--font-title); font-size: 0.95rem; }
         .achieve-desc { font-size: 0.85rem; color: var(--text-muted); }
 
-        /* 下载区块 (GitHub API 动态生成) */
-        #releases-container { display: flex; flex-direction: column; gap: 20px; }
-        .release-box { background: var(--panel-bg); border: 1px solid var(--border-color); border-top: 4px solid var(--accent-blue); border-radius: 4px; position: relative; overflow: hidden; }
-        .release-box.latest { border-top-color: var(--accent-red); box-shadow: 0 0 20px rgba(255, 51, 51, 0.1); }
-        .latest-badge { position: absolute; top: 22px; right: 160px; background: var(--accent-red); color: white; padding: 2px 10px; font-size: 12px; font-weight: bold; border-radius: 4px; letter-spacing: 1px; z-index: 10; }
-        
-        .release-header { padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; transition: background 0.2s; flex-wrap: wrap; gap: 10px; }
-        .release-header:hover { background: rgba(255, 255, 255, 0.05); }
-        .release-title-group { display: flex; align-items: baseline; gap: 15px; }
-        .release-title { font-size: 1.4rem; color: #fff; font-weight: bold; }
-        .release-date { color: var(--text-muted); font-size: 0.9rem; }
-        .release-actions { display: flex; align-items: center; gap: 15px; }
-        
+        /* 稀有度颜色发光 */
+        .rarity-common { color: #cbd5e1; }
+        .rarity-rare { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
+        .rarity-epic { color: #c084fc; text-shadow: 0 0 8px rgba(192, 132, 252, 0.4); }
+        .rarity-mystic { color: #fb923c; text-shadow: 0 0 8px rgba(251, 146, 60, 0.4); }
+
+        /* ================= 版本库区域 ================= */
+        #releases-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .release-box {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .release-box.latest {
+            border-color: rgba(255, 42, 85, 0.4);
+            box-shadow: 0 0 20px rgba(255, 42, 85, 0.1);
+        }
+
+        .latest-badge {
+            position: absolute;
+            top: 24px;
+            right: 160px;
+            background: var(--accent-red);
+            color: white;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 42, 85, 0.4);
+        }
+
+        .release-header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+            transition: background 0.2s;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .release-header:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .release-title-group {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .release-title {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .release-date {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            background: rgba(255,255,255,0.05);
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .release-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
         /* 头部下载按钮 */
-        .header-dl-btn { background: var(--accent-blue); color: #000; border: none; padding: 8px 16px; border-radius: 4px; font-weight: bold; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
-        .header-dl-btn:hover { background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+        .header-dl-btn {
+            background: rgba(0, 229, 255, 0.1);
+            color: var(--accent-cyan);
+            border: 1px solid var(--accent-cyan);
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-family: var(--font-title);
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .header-dl-btn:hover {
+            background: var(--accent-cyan);
+            color: #000;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+            transform: translateY(-2px);
+        }
+
         .header-dl-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-        .toggle-icon { font-size: 1.2rem; color: var(--accent-blue); transition: transform 0.3s ease; }
-        .release-box.expanded .toggle-icon { transform: rotate(180deg); }
+        /* 折叠箭头 */
+        .toggle-icon {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s;
+        }
 
-        /* 折叠内容区 */
-        .release-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; padding: 0 30px; background: rgba(0, 0, 0, 0.2); }
-        .release-content-inner { padding-bottom: 20px; }
-        .release-notes { color: #bbb; font-size: 0.95rem; margin-bottom: 0; white-space: pre-wrap; line-height: 1.8; }
+        .release-box.expanded .toggle-icon {
+            transform: rotate(180deg);
+            color: var(--accent-cyan);
+        }
 
-        /* 弹窗样式 */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+        /* 折叠内容 */
+        .release-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .release-content-inner {
+            padding: 24px 32px;
+            border-top: 1px dashed var(--glass-border);
+        }
+
+        /* ================= Markdown 样式优化 ================= */
+        .markdown-body {
+            color: #b0bec5;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 {
+            color: #fff;
+            margin-top: 1.5em;
+            margin-bottom: 0.8em;
+            font-family: var(--font-title);
+            font-weight: 700;
+        }
+
+        .markdown-body h1 { font-size: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
+        .markdown-body h2 { font-size: 1.3rem; }
+        .markdown-body h3 { font-size: 1.1rem; }
+        
+        .markdown-body p { margin-bottom: 1em; }
+        .markdown-body ul, .markdown-body ol { margin-bottom: 1em; padding-left: 1.5em; }
+        .markdown-body li { margin-bottom: 0.5em; }
+        .markdown-body li::marker { color: var(--accent-cyan); }
+        
+        .markdown-body a { 
+            color: var(--accent-cyan); 
+            text-decoration: none; 
+            border-bottom: 1px dashed var(--accent-cyan); 
+            transition: all 0.2s; 
+        }
+        .markdown-body a:hover { 
+            color: #fff; 
+            border-bottom-style: solid; 
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+        }
+
+        .markdown-body code {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: #fbbf24;
+            padding: 0.2em 0.4em;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.85em;
+        }
+
+        .markdown-body pre {
+            background-color: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            padding: 16px;
+            overflow-x: auto;
+            margin-bottom: 1.2em;
+        }
+
+        .markdown-body pre code {
+            background-color: transparent;
+            color: #e2e8f0;
+            padding: 0;
+            font-size: 0.9em;
+        }
+
+        .markdown-body blockquote {
+            border-left: 4px solid var(--accent-cyan);
+            padding: 12px 20px;
+            color: var(--text-muted);
+            margin-bottom: 1.2em;
+            background: rgba(0, 229, 255, 0.05);
+            border-radius: 0 8px 8px 0;
+        }
+
+        .markdown-body img { max-width: 100%; border-radius: 8px; display: block; margin: 15px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+
+        /* ================= 下载弹窗 ================= */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
         .modal-overlay.active { opacity: 1; visibility: visible; }
-        .modal-content { background: var(--panel-bg); border: 1px solid var(--accent-blue); border-radius: 8px; width: 90%; max-width: 520px; padding: 30px; box-shadow: 0 0 30px rgba(0, 240, 255, 0.2); transform: translateY(20px); transition: all 0.3s ease; }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .modal-title { font-size: 1.5rem; color: var(--accent-blue); margin-bottom: 10px; text-align: center; font-weight: bold; }
-        .modal-subtitle { text-align: center; color: var(--text-muted); font-size: 0.9rem; margin-bottom: 25px; }
-        
-        /* 弹窗内的选择卡片容器 */
-        .modal-dl-list { display: flex; flex-direction: column; gap: 15px; }
-        
-        /* 分类下载卡片样式 */
-        .dl-option-card { display: flex; align-items: center; justify-content: space-between; background: #111; border: 1px solid var(--border-color); padding: 15px 20px; border-radius: 6px; transition: all 0.25s; }
-        .dl-option-card:hover { border-color: var(--accent-blue); background: rgba(0, 240, 255, 0.05); }
-        
-        .dl-option-left { display: flex; align-items: center; gap: 15px; }
-        
-        /* SVG 图标容器 */
-        .dl-option-icon { 
-            width: 46px; height: 46px; 
-            display: flex; justify-content: center; align-items: center; 
-            border-radius: 8px; border: 1px solid #333; 
-            background: rgba(0,0,0,0.5);
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            width: 90%;
+            max-width: 560px;
+            padding: 36px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.1) inset;
+            transform: translateY(30px) scale(0.95);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
+
+        .modal-title {
+            font-family: var(--font-title);
+            font-size: 1.6rem;
+            color: #fff;
+            margin-bottom: 8px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .modal-subtitle {
+            text-align: center;
+            color: var(--accent-cyan);
+            font-size: 0.9rem;
+            margin-bottom: 30px;
+        }
+
+        .modal-dl-list { display: flex; flex-direction: column; gap: 16px; }
+
+        .dl-option-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--glass-border);
+            padding: 16px 20px;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .dl-option-card:hover {
+            border-color: rgba(0, 229, 255, 0.5);
+            background: rgba(0, 229, 255, 0.05);
+            transform: translateY(-2px);
+        }
+
+        .dl-option-left { display: flex; align-items: center; gap: 16px; }
+
+        .dl-option-icon {
+            width: 48px; height: 48px;
+            display: flex; justify-content: center; align-items: center;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.3);
             flex-shrink: 0;
             transition: all 0.3s;
         }
-        .dl-option-icon svg { width: 24px; height: 24px; fill: currentColor; color: #aaa; transition: color 0.3s; }
+
+        .dl-option-icon svg { width: 26px; height: 26px; fill: currentColor; color: #94a3b8; transition: color 0.3s; }
+        .dl-option-card:hover .dl-option-icon { border-color: rgba(0, 229, 255, 0.5); background: rgba(0, 229, 255, 0.1); }
+        .dl-option-card:hover .dl-option-icon svg { color: var(--accent-cyan); }
 
         .dl-option-info { display: flex; flex-direction: column; }
-        .dl-option-title { font-size: 1.1rem; color: #fff; font-weight: bold; }
-        .dl-option-filename { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; margin-top: 3px; }
-        
-        /* 右侧按钮容器 */
-        .dl-option-right { display: flex; align-items: center; gap: 10px; }
-        .dl-option-size { font-size: 0.8rem; color: var(--accent-blue); background: rgba(0, 240, 255, 0.1); padding: 2px 8px; border-radius: 4px; white-space: nowrap; }
+        .dl-option-title { font-size: 1.1rem; color: #fff; font-weight: 700; }
+        .dl-option-filename { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; margin-top: 4px; }
 
-        /* 实际下载按钮 */
-        .dl-btn-group { display: flex; gap: 8px; }
+        .dl-option-right { display: flex; align-items: center; gap: 16px; }
         
-        .dl-action-btn {
-            display: flex; align-items: center; gap: 5px;
-            padding: 6px 12px; border-radius: 4px;
-            font-size: 0.85rem; font-weight: bold; text-decoration: none;
-            transition: all 0.2s;
+        .dl-option-size { 
+            font-size: 0.8rem; 
+            color: var(--accent-cyan); 
+            background: rgba(0, 229, 255, 0.1); 
+            padding: 4px 10px; 
+            border-radius: 6px; 
+            white-space: nowrap; 
+            font-weight: 500;
         }
-        
-        .btn-github { background: #333; color: #fff; border: 1px solid #444; }
-        .btn-github:hover { background: #555; border-color: #666; }
-        
-        /* 镜像专属样式 */
-        .btn-mirror { background: rgba(0, 255, 102, 0.1); color: var(--accent-green); border: 1px solid var(--accent-green); }
-        .btn-mirror:hover { background: var(--accent-green); color: #000; box-shadow: 0 0 10px rgba(0, 255, 102, 0.4); }
 
-        .dl-fallback { font-size: 0.85rem; color: var(--text-muted); text-decoration: underline; cursor: pointer; margin-top: 15px; display: block; text-align: center; }
+        .dl-btn-group { display: flex; gap: 10px; }
+
+        .dl-action-btn {
+            display: flex; align-items: center; gap: 6px;
+            padding: 8px 16px; 
+            border-radius: 6px;
+            font-size: 0.85rem; 
+            font-weight: 600; 
+            text-decoration: none;
+            transition: all 0.25s;
+            font-family: var(--font-body);
+        }
+
+        .btn-github { 
+            background: rgba(255, 255, 255, 0.05); 
+            color: #fff; 
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
+        .btn-github:hover { 
+            background: rgba(255, 255, 255, 0.15); 
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .btn-mirror { 
+            background: rgba(0, 255, 136, 0.1); 
+            color: var(--accent-green); 
+            border: 1px solid rgba(0, 255, 136, 0.3); 
+        }
+        .btn-mirror:hover { 
+            background: var(--accent-green); 
+            color: #000; 
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .dl-fallback { 
+            font-size: 0.85rem; 
+            color: var(--text-muted); 
+            text-decoration: none; 
+            margin-top: 20px; 
+            display: block; 
+            text-align: center; 
+            transition: color 0.2s;
+        }
         .dl-fallback:hover { color: #fff; }
 
-        .modal-close { display: block; margin: 20px auto 0; background: transparent; border: 1px solid var(--text-muted); color: var(--text-muted); padding: 8px 30px; border-radius: 4px; cursor: pointer; transition: all 0.2s; }
-        .modal-close:hover { color: #fff; border-color: #fff; }
+        .modal-close {
+            display: block; 
+            margin: 30px auto 0; 
+            background: transparent; 
+            border: 1px solid rgba(255, 255, 255, 0.2); 
+            color: var(--text-muted); 
+            padding: 10px 40px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+        .modal-close:hover { 
+            color: #fff; 
+            border-color: #fff; 
+            background: rgba(255, 255, 255, 0.05); 
+        }
 
-        .loading-text { text-align: center; color: var(--accent-blue); padding: 40px; font-size: 1.2rem; animation: pulse 1.5s infinite alternate; }
-        footer { text-align: center; padding: 40px; border-top: 1px solid var(--border-color); color: var(--text-muted); font-size: 0.9rem; }
-        footer .studio { color: var(--accent-red); font-weight: bold; }
+        /* 加载与页脚 */
+        .loading-text { text-align: center; color: var(--accent-cyan); padding: 40px; font-size: 1.2rem; animation: pulse 1.5s infinite alternate; }
+        
+        footer {
+            text-align: center;
+            padding: 50px 20px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.3);
+        }
+        footer .studio { color: #fff; font-family: var(--font-title); letter-spacing: 1px; }
 
-        @keyframes glitch { 0% { text-shadow: 3px 0 0 rgba(255, 0, 0, 0.7), -3px 0 0 rgba(0, 255, 255, 0.7); } 25% { text-shadow: -3px 0 0 rgba(255, 0, 0, 0.7), 3px 0 0 rgba(0, 255, 255, 0.7); } 50% { text-shadow: 3px 0 0 rgba(255, 0, 0, 0.7), -3px 0 0 rgba(0, 255, 255, 0.7); } 75% { text-shadow: -3px 0 0 rgba(255, 0, 0, 0.7), 3px 0 0 rgba(0, 255, 255, 0.7); } 100% { text-shadow: 3px 0 0 rgba(255, 0, 0, 0.7), -3px 0 0 rgba(0, 255, 255, 0.7); } }
+        /* 动画定义 */
+        @keyframes glitch {
+            0% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
+            25% { text-shadow: 0 0 20px rgba(0,229,255,0.5), -3px 0 0 rgba(255,42,85,0.8), 3px 0 0 rgba(0,229,255,0.8); }
+            50% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
+            75% { text-shadow: 0 0 20px rgba(0,229,255,0.5), -3px 0 0 rgba(255,42,85,0.8), 3px 0 0 rgba(0,229,255,0.8); }
+            100% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
+        }
         @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
 
+        /* ================= 移动端适配 ================= */
         @media (max-width: 768px) {
-            header { padding: 15px 20px; flex-direction: column; gap: 10px; }
-            nav a { margin: 0 10px; font-size: 12px; }
-            .hero h1 { font-size: 3rem; }
-            section { padding: 50px 20px; }
+            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
+            nav { gap: 15px; }
+            nav a { font-size: 12px; }
+            .hero h1 { font-size: 4rem; letter-spacing: 5px; }
+            section { padding: 60px 20px; }
             .latest-badge { position: relative; top: 0; right: 0; display: inline-block; margin-left: 10px; vertical-align: middle; }
-            .release-header { flex-direction: column; align-items: flex-start; padding: 15px 20px; }
-            .release-title-group { flex-direction: column; gap: 5px; }
+            .release-header { flex-direction: column; align-items: flex-start; padding: 20px; }
+            .release-title-group { flex-direction: column; gap: 8px; }
             .release-actions { width: 100%; justify-content: space-between; margin-top: 10px; }
-            .release-content { padding: 0 20px; }
+            .release-content-inner { padding: 20px; }
             
-            /* 手机端下载卡片改为垂直排列 */
-            .dl-option-card { flex-direction: column; align-items: stretch; gap: 12px; padding: 15px; }
-            .dl-option-left { width: 100%; }
-            .dl-option-right { width: 100%; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #333; padding-top: 12px; }
+            /* 手机端下载弹窗卡片排列 */
+            .modal-content { padding: 24px; }
+            .dl-option-card { flex-direction: column; align-items: stretch; gap: 15px; padding: 16px; }
+            .dl-option-right { width: 100%; display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--glass-border); padding-top: 15px; }
             .dl-btn-group { flex: 1; display: flex; justify-content: flex-end; }
         }
     </style>
@@ -191,7 +765,7 @@
 <body>
 
     <header>
-        <div>
+        <div class="logo-group">
             <span class="logo">CHAIN</span>
             <span class="version-tag" id="current-version-tag">v2.5.4</span>
         </div>
@@ -205,42 +779,42 @@
     <div class="hero">
         <h1>CHAIN</h1>
         <p>在黑夜中求生，警惕你的模仿者。<br>基于 Godot 引擎打造的硬核 3D 生存体验。</p>
-        <button class="cta-button" onclick="document.getElementById('download').scrollIntoView({behavior: 'smooth'})">立即开始生存</button>
+        <a href="#download" class="cta-button">立即开始生存</a>
     </div>
 
     <section id="features">
-        <h2 class="section-title">// 核心机制</h2>
+        <h2 class="section-title">核心机制</h2>
         <div class="grid">
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:var(--accent-blue)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>动态昼夜与天气</h3>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-cyan)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>动态昼夜与天气</h3>
                 <p>开局 120 秒白天，随后进入长达 300 秒的恐怖黑夜。不仅要面对视觉受限，还要应对随机生成的暴雨天气。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:var(--accent-red)"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>模仿者 (Mimic)</h3>
-                <p>它会记住你的行动轨迹。当白天再次降临，Mimic 会沿着你走过的路线猎杀你。</p>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-red)"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>模仿者 (Mimic)</h3>
+                <p>它会记住你的行动轨迹。当白天再次降临，Mimic 会沿着你走过的路线猎杀你。不要以为天亮就安全了。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:#ccc"><path d="M6.92 5H17.08L19 12L17.08 19H6.92L5 12L6.92 5M19 3H5L3 12L5 21H19L21 12L19 3Z"/><path d="M12 9V7H10V9H8V11H10V13H8V15H10V17H12V15H14V13H12V11H14V9H12Z"/></svg>硬核战斗与格挡</h3>
-                <p>包含塔可、砍刀、武士刀、M9 手枪、M1911 等丰富武器。精准的完美格挡机制。</p>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#ccc"><path d="M6.92 5H17.08L19 12L17.08 19H6.92L5 12L6.92 5M19 3H5L3 12L5 21H19L21 12L19 3Z"/><path d="M12 9V7H10V9H8V11H10V13H8V15H10V17H12V15H14V13H12V11H14V9H12Z"/></svg>硬核战斗与格挡</h3>
+                <p>包含塔可、砍刀、武士刀、M9 手枪、M1911 等丰富武器。精准的完美格挡机制，配合体力与疲劳值管理。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:var(--accent-blue)"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM10 4h4v2h-4V4zm10 16H4V8h16v12z"/></svg>背包与合成</h3>
-                <p>10 格随身物品栏，支持长按拖拽。收集资源，合成手电筒、医疗包。</p>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-cyan)"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM10 4h4v2h-4V4zm10 16H4V8h16v12z"/></svg>背包与合成</h3>
+                <p>10 格随身物品栏，支持长按拖拽。收集资源，合成手电筒、医疗包，甚至召唤陨石雨和空投补给。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>局域网联机</h3>
-                <p>支持最多多人局域网联机。与好友共同抵御黑夜。</p>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>局域网联机</h3>
+                <p>支持最多多人局域网联机。与好友共同抵御黑夜，分享资源，但也要小心猪队友的误伤。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" style="color:#fff"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>移动端深度优化</h3>
-                <p>专为手机端打造的自定义虚拟摇杆，提供“全加载”与“按需加载”模式。</p>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#fff"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>移动端深度优化</h3>
+                <p>专为手机端打造的自定义虚拟摇杆，支持锁定视角、跑步、闪避。提供“全加载”与“按需加载”模式，兼顾性能。</p>
             </div>
         </div>
     </section>
 
     <section id="achievements">
-        <h2 class="section-title">// 成就陈列室</h2>
-        <p style="color: var(--text-muted); margin-bottom: 20px;">在游戏内解锁成就，挑战极限生存。</p>
+        <h2 class="section-title">成就陈列室</h2>
+        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">在游戏内解锁成就，挑战极限生存。</p>
         <div class="achieve-list">
             <div class="achieve-item"><span class="achieve-name rarity-common">初次相遇</span><span class="achieve-desc">第一次遇见 Chain</span></div>
             <div class="achieve-item"><span class="achieve-name rarity-rare">死里逃生</span><span class="achieve-desc">成功脱身</span></div>
@@ -251,15 +825,15 @@
     </section>
 
     <section id="download">
-        <h2 class="section-title">// 版本库与下载</h2>
+        <h2 class="section-title">版本库与下载</h2>
         <div id="releases-container">
-            <div class="loading-text">正在通过 GitHub API 获取最新发行版数据...</div>
+            <div class="loading-text">正在通过 GitHub API 获取发行版数据...</div>
         </div>
     </section>
 
     <footer>
         <p>Powered by <span class="studio">露水工作室</span></p>
-        <p style="margin-top: 10px; font-size: 0.8rem;">&copy; 2024 CHAIN Game. All Rights Reserved.</p>
+        <p style="margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.3);">&copy; 2024 CHAIN Game. All Rights Reserved.</p>
     </footer>
 
     <!-- 下载选择弹窗 -->
@@ -269,7 +843,7 @@
             <div class="modal-subtitle" id="modal-subtitle">请选择适合您设备的版本</div>
             
             <div class="modal-dl-list" id="modal-dl-list">
-                <!-- 分类卡片动态注入 -->
+                <!-- 动态注入 -->
             </div>
             
             <a id="modal-fallback-link" class="dl-fallback" style="display: none;" target="_blank">查看此版本所有附件</a>
@@ -282,26 +856,15 @@
         const GITHUB_OWNER = 'robloxdew';
         const GITHUB_REPO = 'chain-game';
         const API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
-
-        // 镜像站前缀（如果以后换了别的加速服务，改这里就行）
         const MIRROR_PREFIX = 'https://ghfast.top/';
 
-        // 检测是否为中国大陆地区
         function isChinaRegion() {
             try {
-                // 1. 检查浏览器语言
                 const lang = navigator.language || navigator.userLanguage;
-                if (lang && (lang.toLowerCase() === 'zh-cn' || lang.toLowerCase() === 'zh-hans')) {
-                    return true;
-                }
-                // 2. 检查时区
+                if (lang && (lang.toLowerCase() === 'zh-cn' || lang.toLowerCase() === 'zh-hans')) return true;
                 const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
-                if (tz && (tz === 'Asia/Shanghai' || tz === 'Asia/Chongqing' || tz === 'Asia/Urumqi')) {
-                    return true;
-                }
-            } catch (e) {
-                console.warn("地区检测失败:", e);
-            }
+                if (tz && (tz === 'Asia/Shanghai' || tz === 'Asia/Chongqing' || tz === 'Asia/Urumqi')) return true;
+            } catch (e) {}
             return false;
         }
 
@@ -311,7 +874,6 @@
             apple: `<svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>`,
             source: `<svg viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg>`,
             file: `<svg viewBox="0 0 24 24"><path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/></svg>`,
-            arrow: `<svg viewBox="0 0 24 24" width="20" height="20" style="vertical-align: middle;"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>`,
             github: `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" style="vertical-align: middle;"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>`,
             bolt: `<svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" style="vertical-align: middle; margin-right:3px;"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42C17.99 7.86 19 9.81 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17C4.23 6.82 3 9.26 3 12c0 4.97 4.03 9 9 9s9-4.03 9-9c0-2.74-1.23-5.18-3.17-6.83z"/></svg>`
         };
@@ -336,9 +898,8 @@
             const fallbackLink = document.getElementById('modal-fallback-link');
             
             document.getElementById('modal-title').innerText = `下载 ${versionName}`;
-            // 如果是国内用户，提示有加速选项
             const isCN = isChinaRegion();
-            document.getElementById('modal-subtitle').innerText = isCN ? "已为您检测到中国大陆网络，可选用镜像加速下载" : "请选择适合您设备的版本";
+            document.getElementById('modal-subtitle').innerText = isCN ? "已为您检测到中国大陆网络，可选用镜像加速" : "请选择适合您设备的版本";
             
             list.innerHTML = '';
             fallbackLink.style.display = 'none';
@@ -365,18 +926,14 @@
                 const card = document.createElement('div');
                 card.className = 'dl-option-card';
                 
-                // 原始 GitHub 下载链接
                 const githubUrl = asset.browser_download_url;
-                // 镜像下载链接
                 const mirrorUrl = `${MIRROR_PREFIX}${githubUrl}`;
 
-                // 构建右侧按钮组
                 let buttonsHtml = `
                     <div class="dl-btn-group">
                         <a href="${githubUrl}" class="dl-action-btn btn-github" target="_blank" title="GitHub 原链接">${SVG_ICONS.github} 原链</a>
                 `;
 
-                // 只有在中国大陆地区，才渲染镜像按钮
                 if (isCN) {
                     buttonsHtml += `<a href="${mirrorUrl}" class="dl-action-btn btn-mirror" target="_blank" title="国内高速镜像">${SVG_ICONS.bolt} 镜像</a>`;
                 }
@@ -447,7 +1004,9 @@
                     box.className = `release-box ${isLatest ? 'latest' : ''}`;
                     if (isLatest) box.classList.add('expanded');
 
-                    const bodyText = release.body ? release.body : '暂无更新日志。';
+                    const rawBody = release.body ? release.body : '暂无更新日志。';
+                    const htmlBody = typeof marked !== 'undefined' ? marked.parse(rawBody) : rawBody;
+
                     const hasAssets = release.assets && release.assets.length > 0;
 
                     box.innerHTML = `
@@ -464,7 +1023,7 @@
                         </div>
                         <div class="release-content">
                             <div class="release-content-inner">
-                                <div class="release-notes">${bodyText}</div>
+                                <div class="markdown-body">${htmlBody}</div>
                             </div>
                         </div>
                     `;
@@ -489,7 +1048,7 @@
             } catch (error) {
                 console.error("获取 GitHub Release 失败:", error);
                 container.innerHTML = `
-                    <div style="text-align:center; padding: 20px; border: 1px solid var(--accent-red); background: rgba(255,51,51,0.1);">
+                    <div style="text-align:center; padding: 20px; border: 1px solid var(--accent-red); background: rgba(255,42,85,0.1); border-radius: 8px;">
                         <p style="color: var(--accent-red); margin-bottom: 10px;">⚠️ 无法加载版本数据</p>
                         <a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases" target="_blank" class="cta-button" style="margin-top: 15px; font-size: 14px; padding: 10px 20px;">直接前往 GitHub 下载</a>
                     </div>
