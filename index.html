@@ -3,27 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CHAIN - 生存与模仿</title>
+    <title>CHAIN - 生存与模仿 | 游戏官网</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
-        /* ================= 核心变量 ================= */
+        /* ================= 核心变量 - 明亮清爽风格 ================= */
         :root {
-            --bg-base: #05070a;
-            --text-main: #e2e8f0;
-            --text-muted: #94a3b8;
-            --accent-cyan: #00e5ff;
-            --accent-red: #ff2a55;
-            --accent-green: #00ff88;
+            --bg-page: #f8fafc;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --primary: #2563eb;       /* 更沉稳的蓝色 */
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff; 
+            --border: #e2e8f0;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --danger: #dc2626;
+            --danger-bg: #fef2f2;
+            --warning: #d97706;
+            --warning-bg: #fffbeb;
             
-            --glass-bg: rgba(15, 23, 42, 0.45);
-            --glass-border: rgba(255, 255, 255, 0.08);
-            --glass-hover: rgba(0, 229, 255, 0.05);
+            --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -4px rgba(0,0,0,0.05);
             
-            --font-title: 'Orbitron', sans-serif;
-            --font-body: 'Inter', -apple-system, sans-serif;
+            --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -31,341 +41,344 @@
 
         body {
             font-family: var(--font-body);
-            background-color: var(--bg-base);
+            background-color: var(--bg-page);
             color: var(--text-main);
             line-height: 1.6;
             overflow-x: hidden;
-            background-image: 
-                linear-gradient(rgba(0, 229, 255, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 229, 255, 0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            background-position: center center;
-        }
-
-        body::before {
-            content: '';
-            position: fixed;
-            top: -20vh; left: 50%;
-            transform: translateX(-50%);
-            width: 100vw; height: 100vh;
-            background: radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.1) 0%, transparent 60%);
-            pointer-events: none;
-            z-index: -1;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* ================= 顶部导航 ================= */
         header {
-            position: fixed; top: 0; width: 100%; padding: 15px 50px;
+            position: fixed; top: 0; width: 100%; padding: 16px 50px;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(5, 7, 10, 0.7);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--glass-border);
-            z-index: 100; transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
         }
 
         .logo-group { display: flex; align-items: center; gap: 12px; }
         .logo {
-            font-family: var(--font-title); font-size: 26px; font-weight: 900;
-            letter-spacing: 2px; color: #fff; text-shadow: 0 0 15px rgba(255, 42, 85, 0.6);
+            font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--text-main);
         }
         .version-tag {
-            font-size: 12px; font-weight: 700; color: var(--accent-cyan);
-            border: 1px solid var(--accent-cyan); padding: 2px 8px; border-radius: 4px;
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2) inset;
+            font-size: 12px; font-weight: 600; color: var(--primary);
+            background: var(--primary-light); padding: 4px 10px; border-radius: 20px;
         }
 
-        nav { display: flex; gap: 30px; }
+        nav { display: flex; gap: 32px; }
         nav a {
-            color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
-            transition: all 0.3s; text-transform: uppercase; letter-spacing: 1px; position: relative;
+            color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500;
+            transition: color 0.2s;
         }
-        nav a::after {
-            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
-            background: var(--accent-cyan); transition: width 0.3s ease; box-shadow: 0 0 8px var(--accent-cyan);
-        }
-        nav a:hover { color: #fff; }
-        nav a:hover::after { width: 100%; }
+        nav a:hover { color: var(--primary); }
 
         /* ================= 首屏 Hero ================= */
         .hero {
-            height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; position: relative; padding: 0 20px;
+            min-height: 85vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 120px 20px 60px;
+            background: radial-gradient(circle at 50% 0%, #e0e7ff 0%, var(--bg-page) 60%);
         }
         .hero h1 {
-            font-family: var(--font-title); font-size: 7rem; font-weight: 900; letter-spacing: 15px;
-            margin-bottom: 20px; color: #fff;
-            text-shadow: 0 0 20px rgba(255, 42, 85, 0.5), 3px 0 0 rgba(255, 42, 85, 0.8), -3px 0 0 rgba(0, 229, 255, 0.8);
-            animation: glitch 3s infinite alternate;
+            font-size: 5.5rem; font-weight: 800; letter-spacing: -3px;
+            margin-bottom: 24px; color: var(--text-main); line-height: 1.1;
         }
-        .hero p { font-size: 1.2rem; color: var(--text-muted); max-width: 600px; margin-bottom: 50px; letter-spacing: 2px; line-height: 1.8; }
-
+        .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin-bottom: 40px; }
+        
+        .hero-btns { display: flex; gap: 16px; margin-bottom: 60px; }
+        
         .cta-button {
-            position: relative; padding: 16px 48px; font-family: var(--font-title); font-size: 18px;
-            font-weight: 700; color: #000; background-color: var(--accent-cyan); border: none; border-radius: 4px;
-            cursor: pointer; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); letter-spacing: 2px;
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.4); overflow: hidden; text-decoration: none;
+            padding: 14px 36px; font-size: 16px; font-weight: 600;
+            color: #fff; background-color: var(--primary); border: none; border-radius: var(--radius-md);
+            cursor: pointer; transition: all 0.2s;
+            box-shadow: var(--shadow-sm); text-decoration: none;
+            display: inline-block;
         }
-        .cta-button::before {
-            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent); transition: left 0.5s ease;
+        .cta-button:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+        
+        .cta-outline {
+            padding: 14px 36px; font-size: 16px; font-weight: 600;
+            color: var(--text-main); background-color: transparent; border: 1px solid var(--border);
+            border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; text-decoration: none;
+            display: inline-block;
         }
-        .cta-button:hover { background-color: #fff; box-shadow: 0 0 30px rgba(0, 229, 255, 0.8); transform: translateY(-3px); }
-        .cta-button:hover::before { left: 100%; }
+        .cta-outline:hover { background-color: var(--bg-card); border-color: var(--primary); color: var(--primary); }
+
+        /* 首屏数据面板 */
+        .hero-stats {
+            display: flex; gap: 40px; justify-content: center; border-top: 1px solid var(--border);
+            padding-top: 30px; width: 100%; max-width: 800px;
+        }
+        .stat-item { text-align: center; }
+        .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
+        .stat-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
 
         /* ================= 内容区块通用 ================= */
-        section { padding: 120px 50px; max-width: 1200px; margin: 0 auto; }
+        section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
         .section-title {
-            font-family: var(--font-title); font-size: 2.2rem; color: #fff; margin-bottom: 50px;
-            display: inline-block; letter-spacing: 3px; position: relative;
+            font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 40px;
+            display: block; letter-spacing: -0.5px; text-align: center;
         }
-        .section-title::before { content: '// '; color: var(--accent-cyan); }
-        .section-title::after {
-            content: ''; position: absolute; bottom: -10px; left: 0; width: 100%; height: 2px;
-            background: linear-gradient(90deg, var(--accent-cyan), transparent);
-        }
+        .section-subtitle { text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 50px; font-size: 1.1rem; }
 
-        /* ================= 特性卡片 ================= */
+        /* ================= 核心机制卡片 ================= */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
         .card {
-            background: var(--glass-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            padding: 32px; border: 1px solid var(--glass-border); border-radius: 12px;
-            position: relative; overflow: hidden; transition: all 0.4s ease; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm); transition: all 0.2s;
         }
-        .card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
-            background: var(--accent-red); transition: background 0.3s;
-        }
-        .card:hover { transform: translateY(-8px); border-color: rgba(0, 229, 255, 0.3); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.1); background: var(--glass-hover); }
-        .card:hover::before { background: var(--accent-cyan); box-shadow: 0 0 15px var(--accent-cyan); }
-        .card h3 { font-size: 1.25rem; color: #fff; margin-bottom: 16px; display: flex; align-items: center; gap: 12px; }
-        .card h3 svg { width: 24px; height: 24px; transition: transform 0.3s; }
-        .card:hover h3 svg { transform: scale(1.1) rotate(5deg); }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+        .card h3 { font-size: 1.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
+        .card h3 svg { width: 24px; height: 24px; color: var(--primary); }
         .card p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
 
-        /* ================= 成就陈列室 ================= */
-        .achieve-list { display: flex; flex-wrap: wrap; gap: 16px; }
-        .achieve-item {
-            background: var(--glass-bg); padding: 12px 24px; border-radius: 8px; border: 1px solid var(--glass-border);
-            display: flex; align-items: center; transition: all 0.3s; backdrop-filter: blur(5px);
+        /* ================= 游戏特色图文混排 ================= */
+        .feature-row { display: flex; align-items: center; gap: 60px; margin-bottom: 80px; }
+        .feature-row:nth-child(even) { flex-direction: row-reverse; }
+        .feature-text { flex: 1; }
+        .feature-text h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; color: var(--text-main); }
+        .feature-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
+        
+        /* 特色列表 */
+        .feature-list { list-style: none; padding: 0; }
+        .feature-list li { position: relative; padding-left: 28px; margin-bottom: 12px; color: var(--text-main); font-weight: 500; }
+        .feature-list li::before {
+            content: '✓'; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: bold;
         }
-        .achieve-item:hover { border-color: var(--accent-cyan); transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0, 229, 255, 0.1); }
-        .achieve-name { font-weight: 700; margin-right: 12px; font-family: var(--font-title); font-size: 0.95rem; }
+
+        .feature-image {
+            flex: 1; height: 350px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
+            display: flex; justify-content: center; align-items: center; box-shadow: var(--shadow-sm);
+            background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%), linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f1f5f9 75%), linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+            background-size: 20px 20px;
+            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            color: var(--text-muted); font-weight: 600; font-size: 1.2rem;
+            position: relative; overflow: hidden;
+        }
+        .feature-image::after {
+            content: '游戏实机画面占位'; position: absolute; background: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 20px;
+        }
+
+        /* ================= 常见问题 FAQ ================= */
+        .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+        .faq-item {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .faq-question {
+            padding: 20px; font-weight: 600; font-size: 1.05rem; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center;
+            transition: background 0.2s;
+        }
+        .faq-question:hover { background: var(--bg-page); }
+        .faq-answer {
+            padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;
+        }
+        .faq-item.active .faq-answer { padding: 0 20px 20px; max-height: 300px; }
+        .faq-item.active .faq-question svg { transform: rotate(180deg); }
+        .faq-question svg { width: 20px; height: 20px; color: var(--text-muted); transition: transform 0.3s; }
+
+        /* ================= 社区交流 ================= */
+        .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .community-card {
+            background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg);
+            text-align: center; box-shadow: var(--shadow-sm);
+        }
+        .community-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
+        .community-card p { color: var(--text-muted); margin-bottom: 24px; }
+        .community-card .cta-button { width: 100%; display: block; }
+
+        /* ================= 成就陈列室 ================= */
+        .achieve-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+        .achieve-item {
+            background: var(--bg-card); padding: 10px 20px; border-radius: 30px; border: 1px solid var(--border);
+            display: flex; align-items: center; transition: all 0.2s; box-shadow: var(--shadow-sm);
+        }
+        .achieve-item:hover { border-color: var(--primary); background: var(--primary-light); transform: scale(1.05); }
+        .achieve-name { font-weight: 600; margin-right: 10px; font-size: 0.95rem; }
         .achieve-desc { font-size: 0.85rem; color: var(--text-muted); }
-        .rarity-common { color: #cbd5e1; }
-        .rarity-rare { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.4); }
-        .rarity-epic { color: #c084fc; text-shadow: 0 0 8px rgba(192, 132, 252, 0.4); }
-        .rarity-mystic { color: #fb923c; text-shadow: 0 0 8px rgba(251, 146, 60, 0.4); }
+        
+        .rarity-common { color: #475569; }
+        .rarity-rare { color: var(--primary); }
+        .rarity-epic { color: #8b5cf6; }
+        .rarity-mystic { color: #f59e0b; }
 
         /* ================= 版本库区域 ================= */
-        #releases-container { display: flex; flex-direction: column; gap: 20px; }
+        #releases-container, #history-releases-wrapper { display: flex; flex-direction: column; gap: 16px; }
+        
         .release-box {
-            background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 12px;
-            position: relative; overflow: hidden; backdrop-filter: blur(10px); transition: all 0.3s ease;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
+            position: relative; overflow: hidden; transition: all 0.3s ease; box-shadow: var(--shadow-sm);
         }
-        .release-box.latest { border-color: rgba(255, 42, 85, 0.4); box-shadow: 0 0 20px rgba(255, 42, 85, 0.1); }
+        .release-box:hover { box-shadow: var(--shadow-md); border-color: #cbd5e1; }
+        .release-box.latest { border-color: #bfdbfe; border-width: 2px; }
+        
         .latest-badge {
-            position: absolute; top: 24px; right: 160px; background: var(--accent-red); color: white;
-            padding: 4px 12px; font-size: 11px; font-family: var(--font-title); font-weight: 700;
-            border-radius: 4px; letter-spacing: 1px; z-index: 10; box-shadow: 0 0 15px rgba(255, 42, 85, 0.4);
+            position: absolute; top: 24px; right: 180px; background: var(--primary-light); color: var(--primary);
+            padding: 4px 12px; font-size: 12px; font-weight: 600; border-radius: 20px;
         }
+
         .release-header {
-            padding: 24px 32px; display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer; user-select: none; transition: background 0.2s; flex-wrap: wrap; gap: 15px;
+            padding: 24px; display: flex; justify-content: space-between; align-items: center;
+            cursor: pointer; user-select: none; flex-wrap: wrap; gap: 15px;
         }
-        .release-header:hover { background: rgba(255, 255, 255, 0.03); }
-        .release-title-group { display: flex; align-items: baseline; gap: 16px; }
-        .release-title { font-family: var(--font-title); font-size: 1.4rem; color: #fff; font-weight: 700; }
-        .release-date { color: var(--text-muted); font-size: 0.85rem; background: rgba(255,255,255,0.05); padding: 2px 8px; border-radius: 4px; }
-        .release-actions { display: flex; align-items: center; gap: 20px; }
+        .release-title-group { display: flex; align-items: baseline; gap: 12px; }
+        .release-title { font-size: 1.3rem; color: var(--text-main); font-weight: 700; }
+        .release-date { color: var(--text-muted); font-size: 0.85rem; }
+        .release-actions { display: flex; align-items: center; gap: 16px; }
 
         .header-dl-btn {
-            background: rgba(0, 229, 255, 0.1); color: var(--accent-cyan); border: 1px solid var(--accent-cyan);
-            padding: 8px 20px; border-radius: 6px; font-family: var(--font-title); font-weight: 700; font-size: 0.9rem;
-            cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.3s ease;
+            background: var(--primary-light); color: var(--primary); border: none;
+            padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;
+            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
         }
-        .header-dl-btn:hover { background: var(--accent-cyan); color: #000; box-shadow: 0 0 15px rgba(0, 229, 255, 0.5); transform: translateY(-2px); }
+        .header-dl-btn:hover { background: var(--primary); color: #fff; }
         .header-dl-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
-        .toggle-icon { font-size: 1.2rem; color: var(--text-muted); transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), color 0.3s; }
-        .release-box.expanded .toggle-icon { transform: rotate(180deg); color: var(--accent-cyan); }
+        .toggle-icon { font-size: 1.2rem; color: var(--text-muted); transition: transform 0.3s; }
+        .release-box.expanded .toggle-icon { transform: rotate(180deg); }
 
-        .release-content { max-height: 0; overflow: hidden; transition: max-height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1); background: rgba(0, 0, 0, 0.3); }
-        .release-content-inner { padding: 24px 32px; border-top: 1px dashed var(--glass-border); }
+        .release-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: #f8fafc; }
+        .release-content-inner { padding: 24px; border-top: 1px solid var(--border); }
+
+        #history-releases-wrapper { display: none; margin-top: 16px; }
+        
+        .history-toggle-btn {
+            width: 100%; padding: 16px; margin-top: 24px;
+            background: var(--bg-card); border: 1px solid var(--border);
+            color: var(--text-main); border-radius: var(--radius-lg); font-weight: 600; font-size: 1rem;
+            cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;
+        }
+        .history-toggle-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
 
         /* ================= Markdown 样式 ================= */
-        .markdown-body { color: #b0bec5; font-size: 0.95rem; line-height: 1.8; }
-        .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: #fff; margin-top: 1.5em; margin-bottom: 0.8em; font-family: var(--font-title); font-weight: 700; }
-        .markdown-body h1 { font-size: 1.5rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px; }
-        .markdown-body h2 { font-size: 1.3rem; }
-        .markdown-body h3 { font-size: 1.1rem; }
+        .markdown-body { color: #334155; font-size: 0.95rem; line-height: 1.8; }
+        .markdown-body h1, .markdown-body h2, .markdown-body h3 { color: var(--text-main); margin-top: 1.5em; margin-bottom: 0.6em; font-weight: 600; }
+        .markdown-body h1 { font-size: 1.4rem; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+        .markdown-body h2 { font-size: 1.2rem; }
         .markdown-body p { margin-bottom: 1em; }
         .markdown-body ul, .markdown-body ol { margin-bottom: 1em; padding-left: 1.5em; }
-        .markdown-body li { margin-bottom: 0.5em; }
-        .markdown-body li::marker { color: var(--accent-cyan); }
-        .markdown-body a { color: var(--accent-cyan); text-decoration: none; border-bottom: 1px dashed var(--accent-cyan); transition: all 0.2s; }
-        .markdown-body a:hover { color: #fff; border-bottom-style: solid; text-shadow: 0 0 8px rgba(0, 229, 255, 0.5); }
-        .markdown-body code { background-color: rgba(255, 255, 255, 0.1); color: #fbbf24; padding: 0.2em 0.4em; border-radius: 4px; font-family: 'Consolas', 'Courier New', monospace; font-size: 0.85em; }
-        .markdown-body pre { background-color: rgba(0, 0, 0, 0.5); border: 1px solid var(--glass-border); border-radius: 8px; padding: 16px; overflow-x: auto; margin-bottom: 1.2em; }
-        .markdown-body pre code { background-color: transparent; color: #e2e8f0; padding: 0; font-size: 0.9em; }
-        .markdown-body blockquote { border-left: 4px solid var(--accent-cyan); padding: 12px 20px; color: var(--text-muted); margin-bottom: 1.2em; background: rgba(0, 229, 255, 0.05); border-radius: 0 8px 8px 0; }
-        .markdown-body img { max-width: 100%; border-radius: 8px; display: block; margin: 15px 0; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .markdown-body li { margin-bottom: 0.4em; }
+        .markdown-body a { color: var(--primary); text-decoration: none; border-bottom: 1px solid var(--primary); }
+        .markdown-body a:hover { color: var(--primary-hover); }
+        .markdown-body code { background-color: #f1f5f9; color: #db2777; padding: 0.2em 0.4em; border-radius: 4px; font-family: monospace; font-size: 0.9em; }
+        .markdown-body pre { background-color: #f1f5f9; border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; margin-bottom: 1.2em; }
+        .markdown-body pre code { background-color: transparent; color: var(--text-main); padding: 0; }
+        .markdown-body blockquote { border-left: 4px solid var(--primary); padding: 12px 16px; color: var(--text-muted); margin-bottom: 1.2em; background: var(--primary-light); border-radius: 0 8px 8px 0; }
+        .markdown-body img { max-width: 100%; border-radius: 8px; display: block; margin: 16px 0; }
 
         /* ================= 下载弹窗 ================= */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;
-            z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease;
-            padding: 20px;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px;
         }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         
         .modal-content {
-            background: rgba(15, 23, 42, 0.85); border: 1px solid var(--glass-border); border-radius: 16px;
-            width: 100%; max-width: 560px; 
-            max-height: 90vh; 
-            display: flex; flex-direction: column; 
-            padding: 30px; 
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 229, 255, 0.1) inset;
-            transform: translateY(30px) scale(0.95); transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: var(--bg-card); border-radius: var(--radius-xl);
+            width: 100%; max-width: 540px; max-height: 90vh; display: flex; flex-direction: column; padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: translateY(20px) scale(0.98); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
         .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
         
-        .modal-header { flex-shrink: 0; margin-bottom: 20px; }
-        .modal-title { font-family: var(--font-title); font-size: 1.6rem; color: #fff; margin-bottom: 8px; text-align: center; font-weight: 700; letter-spacing: 1px; }
-        .modal-subtitle { text-align: center; color: var(--accent-cyan); font-size: 0.9rem; }
+        .modal-header { flex-shrink: 0; margin-bottom: 24px; }
+        .modal-title { font-size: 1.4rem; color: var(--text-main); margin-bottom: 6px; text-align: center; font-weight: 700; }
+        .modal-subtitle { text-align: center; color: var(--primary); font-size: 0.9rem; font-weight: 500; }
         
-        .modal-scroll-area {
-            overflow-y: auto;
-            flex: 1; 
-            padding-right: 5px;
-            margin-bottom: 20px;
-        }
-        .modal-scroll-area::-webkit-scrollbar { width: 6px; }
-        .modal-scroll-area::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.3); border-radius: 3px; }
-        .modal-scroll-area::-webkit-scrollbar-track { background: transparent; }
+        .modal-scroll-area { overflow-y: auto; flex: 1; padding-right: 5px; margin-bottom: 24px; }
+        .modal-dl-list { display: flex; flex-direction: column; gap: 12px; }
 
-        .modal-dl-list { display: flex; flex-direction: column; gap: 16px; }
-
+        /* 下载卡片 */
         .dl-option-card {
-            display: flex; align-items: center; justify-content: space-between; background: rgba(255, 255, 255, 0.03);
-            border: 1px solid var(--glass-border); padding: 16px 20px; border-radius: 10px; transition: all 0.3s;
-            position: relative; overflow: hidden; flex-wrap: wrap; gap: 15px; 
+            display: flex; align-items: center; justify-content: space-between; background: var(--bg-card);
+            border: 1px solid var(--border); padding: 16px 20px; border-radius: var(--radius-md); 
+            transition: all 0.2s; flex-wrap: wrap; gap: 16px; position: relative;
         }
-        .dl-option-card:hover { border-color: rgba(0, 229, 255, 0.5); background: rgba(0, 229, 255, 0.05); }
-
-        /* UA 推荐高亮样式 */
-        .dl-option-card.recommended {
-            border-color: var(--accent-green);
-            background: rgba(0, 255, 136, 0.05);
-            box-shadow: 0 0 15px rgba(0, 255, 136, 0.1);
-        }
+        .dl-option-card:hover { border-color: #cbd5e1; box-shadow: var(--shadow-sm); }
+        .dl-option-card.recommended { border-color: var(--success); background: var(--success-bg); }
+        
         .recommend-tag {
-            position: absolute; top: 0; right: 0; background: var(--accent-green); color: #000;
-            font-size: 10px; font-weight: 900; padding: 2px 8px; border-bottom-left-radius: 8px;
-            font-family: var(--font-title); letter-spacing: 1px;
+            position: absolute; top: -10px; right: 16px; background: var(--success); color: #fff;
+            font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px;
         }
-        .dl-option-card.recommended .dl-option-icon { border-color: rgba(0, 255, 136, 0.5); background: rgba(0, 255, 136, 0.1); }
-        .dl-option-card.recommended .dl-option-icon svg { color: var(--accent-green); }
+        .dl-option-card.recommended .dl-option-icon { color: var(--success); background: #fff; border-color: var(--success); }
 
         .dl-option-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 200px; }
         .dl-option-icon {
-            width: 48px; height: 48px; display: flex; justify-content: center; align-items: center;
-            border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: rgba(0, 0, 0, 0.3);
-            flex-shrink: 0; transition: all 0.3s;
+            width: 44px; height: 44px; display: flex; justify-content: center; align-items: center;
+            border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-page);
+            flex-shrink: 0; color: var(--text-muted);
         }
-        .dl-option-icon svg { width: 26px; height: 26px; fill: currentColor; color: #94a3b8; transition: color 0.3s; }
+        .dl-option-icon svg { width: 24px; height: 24px; fill: currentColor; }
 
         .dl-option-info { display: flex; flex-direction: column; }
-        .dl-option-title { font-size: 1.1rem; color: #fff; font-weight: 700; display: flex; align-items: center; gap: 8px; }
-        .dl-option-filename { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; margin-top: 4px; }
+        .dl-option-title { font-size: 1rem; color: var(--text-main); font-weight: 600; }
+        .dl-option-filename { font-size: 0.8rem; color: var(--text-muted); word-break: break-all; margin-top: 2px; }
 
-        /* 右侧按钮区域 */
-        .dl-option-right { 
-            display: flex; align-items: center; gap: 15px; 
-            width: 100%; justify-content: space-between; 
-            border-top: 1px dashed rgba(255,255,255,0.1); padding-top: 15px; 
-        }
-        @media (min-width: 500px) {
-            .dl-option-right { width: auto; border-top: none; padding-top: 0; justify-content: flex-end; }
-        }
+        .dl-option-right { display: flex; align-items: center; gap: 16px; width: 100%; justify-content: space-between; }
+        @media (min-width: 500px) { .dl-option-right { width: auto; justify-content: flex-end; } }
 
-        .dl-option-size { font-size: 0.8rem; color: var(--accent-cyan); background: rgba(0, 229, 255, 0.1); padding: 4px 10px; border-radius: 6px; white-space: nowrap; font-weight: 500; }
-        
+        .dl-option-size { font-size: 0.8rem; color: var(--text-muted); background: var(--bg-page); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
         .dl-btn-group { display: flex; gap: 8px; flex: 1; justify-content: flex-end; }
-        @media (min-width: 500px) {
-            .dl-btn-group { flex: initial; }
-        }
-
-        /* 统一单一下载按钮样式 */
+        
         .dl-action-btn {
-            display: flex; align-items: center; justify-content: center; gap: 8px; 
-            padding: 10px 24px; border-radius: 6px; white-space: nowrap; 
-            font-size: 0.95rem; font-weight: 700; text-decoration: none; transition: all 0.25s; font-family: var(--font-body);
-            background: var(--accent-cyan); color: #000; border: 1px solid var(--accent-cyan);
-            box-shadow: 0 0 10px rgba(0, 229, 255, 0.2);
+            display: flex; align-items: center; justify-content: center; gap: 6px; 
+            padding: 10px 20px; border-radius: 20px; white-space: nowrap; font-size: 0.9rem; font-weight: 600; 
+            text-decoration: none; transition: all 0.2s; background: var(--primary); color: #fff;
         }
-        .dl-action-btn:hover { 
-            background: #fff; 
-            box-shadow: 0 0 20px rgba(0, 229, 255, 0.6); 
-            transform: translateY(-2px);
-        }
-        .dl-action-btn svg { width: 18px; height: 18px; fill: currentColor; }
+        .dl-action-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
+        .dl-action-btn svg { width: 16px; height: 16px; fill: currentColor; }
+        
+        .dl-option-card.recommended .dl-action-btn { background: var(--success); }
+        .dl-option-card.recommended .dl-action-btn:hover { background: #047857; }
 
-        /* 展开其他版本按钮 */
         .toggle-others-btn {
-            background: transparent; border: 1px dashed var(--glass-border); color: var(--text-muted);
-            padding: 12px; border-radius: 8px; margin-top: 16px; cursor: pointer;
-            font-size: 0.85rem; transition: all 0.3s; text-align: center; width: 100%; font-family: var(--font-body);
+            background: transparent; border: 1px dashed var(--border); color: var(--text-muted);
+            padding: 12px; border-radius: var(--radius-md); margin-top: 16px; cursor: pointer;
+            font-size: 0.9rem; font-weight: 500; transition: all 0.2s; text-align: center; width: 100%;
         }
-        .toggle-others-btn:hover { border-color: var(--accent-cyan); color: var(--accent-cyan); background: rgba(0, 229, 255, 0.05); }
+        .toggle-others-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
 
-        .others-wrapper {
-            display: none; 
-            flex-direction: column;
-            gap: 16px;
-            margin-top: 16px;
-            animation: fadeIn 0.3s ease;
-        }
+        .others-wrapper { display: none; flex-direction: column; gap: 12px; margin-top: 12px; animation: fadeIn 0.3s ease; }
         .others-wrapper.show { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .dl-fallback { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; margin-top: 20px; display: block; text-align: center; transition: color 0.2s; }
-        .dl-fallback:hover { color: #fff; }
+        .dl-fallback { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; margin-top: 20px; display: block; text-align: center; }
+        .dl-fallback:hover { color: var(--primary); text-decoration: underline; }
 
         .modal-close {
-            flex-shrink: 0; 
-            display: block; margin: 0 auto; background: transparent; border: 1px solid rgba(255, 255, 255, 0.2);
-            color: var(--text-muted); padding: 10px 40px; border-radius: 8px; cursor: pointer; transition: all 0.3s;
-            font-family: var(--font-body); font-weight: 500; width: 100%;
+            flex-shrink: 0; display: block; margin: 0 auto; background: var(--bg-page); border: none;
+            color: var(--text-main); padding: 12px 40px; border-radius: 30px; cursor: pointer; 
+            transition: all 0.2s; font-weight: 600; width: 100%; font-size: 1rem;
         }
-        .modal-close:hover { color: #fff; border-color: #fff; background: rgba(255, 255, 255, 0.05); }
+        .modal-close:hover { background: #e2e8f0; }
 
-        .loading-text { text-align: center; color: var(--accent-cyan); padding: 40px; font-size: 1.2rem; animation: pulse 1.5s infinite alternate; }
+        .loading-text { text-align: center; color: var(--text-muted); padding: 40px; font-size: 1rem; }
         
-        footer { text-align: center; padding: 50px 20px; border-top: 1px solid var(--glass-border); color: var(--text-muted); font-size: 0.9rem; background: rgba(0, 0, 0, 0.3); }
-        footer .studio { color: #fff; font-family: var(--font-title); letter-spacing: 1px; }
+        footer { text-align: center; padding: 40px 20px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; background: var(--bg-card); }
+        footer .studio { color: var(--text-main); font-weight: 600; }
 
-        @keyframes glitch {
-            0% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
-            25% { text-shadow: 0 0 20px rgba(0,229,255,0.5), -3px 0 0 rgba(255,42,85,0.8), 3px 0 0 rgba(0,229,255,0.8); }
-            50% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
-            75% { text-shadow: 0 0 20px rgba(0,229,255,0.5), -3px 0 0 rgba(255,42,85,0.8), 3px 0 0 rgba(0,229,255,0.8); }
-            100% { text-shadow: 0 0 20px rgba(255,42,85,0.5), 3px 0 0 rgba(255,42,85,0.8), -3px 0 0 rgba(0,229,255,0.8); }
-        }
-        @keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
-
+        /* ================= 响应式调整 ================= */
         @media (max-width: 768px) {
-            header { padding: 15px 20px; flex-direction: column; gap: 15px; }
-            nav { gap: 15px; }
-            nav a { font-size: 12px; }
-            .hero h1 { font-size: 4rem; letter-spacing: 5px; }
+            header { padding: 16px 20px; flex-direction: column; gap: 12px; }
+            nav { gap: 20px; }
+            nav a { font-size: 14px; }
+            .hero h1 { font-size: 3.5rem; }
+            .hero-stats { flex-direction: column; gap: 20px; padding-top: 20px; }
             section { padding: 60px 20px; }
-            .latest-badge { position: relative; top: 0; right: 0; display: inline-block; margin-left: 10px; vertical-align: middle; }
+            .feature-row { flex-direction: column !important; gap: 30px; margin-bottom: 50px; }
+            .community-grid { grid-template-columns: 1fr; }
+            .latest-badge { position: relative; top: 0; right: 0; display: inline-block; margin-left: 8px; vertical-align: middle; }
             .release-header { flex-direction: column; align-items: flex-start; padding: 20px; }
-            .release-title-group { flex-direction: column; gap: 8px; }
+            .release-title-group { flex-direction: column; gap: 4px; }
             .release-actions { width: 100%; justify-content: space-between; margin-top: 10px; }
             .release-content-inner { padding: 20px; }
+            .modal-content { padding: 24px; }
         }
     </style>
 </head>
@@ -377,70 +390,195 @@
             <span class="version-tag" id="current-version-tag">v2.5.4</span>
         </div>
         <nav>
-            <a href="#features">核心特性</a>
-            <a href="#achievements">成就系统</a>
+            <a href="#features">核心机制</a>
+            <a href="#gameplay">深度玩法</a>
+            <a href="#faq">常见问题</a>
             <a href="#download">获取游戏</a>
         </nav>
     </header>
 
+    <!-- 首屏 -->
     <div class="hero">
         <h1>CHAIN</h1>
-        <p>在黑夜中求生，警惕你的模仿者。<br>基于 Godot 引擎打造的硬核 3D 生存体验。</p>
-        <a href="#download" class="cta-button">立即开始生存</a>
+        <p>在黑夜中求生，警惕你的模仿者。<br>基于 Godot 引擎打造的硬核 3D 生存联机体验。</p>
+        <div class="hero-btns">
+            <a href="#download" class="cta-button">立即下载</a>
+            <a href="#gameplay" class="cta-outline">了解更多</a>
+        </div>
+        
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-val">3D</div>
+                <div class="stat-label">硬核生存视角</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">局域网</div>
+                <div class="stat-label">多人联机支持</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">Mimic</div>
+                <div class="stat-label">独创模仿者AI</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-val">多端</div>
+                <div class="stat-label">PC/安卓/iOS</div>
+            </div>
+        </div>
     </div>
 
+    <!-- 核心机制 -->
     <section id="features">
         <h2 class="section-title">核心机制</h2>
+        <p class="section-subtitle">每一个决定，都关乎你能否见到明天的太阳。</p>
         <div class="grid">
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-cyan)"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>动态昼夜与天气</h3>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>动态昼夜与天气</h3>
                 <p>开局 120 秒白天，随后进入长达 300 秒的恐怖黑夜。不仅要面对视觉受限，还要应对随机生成的暴雨天气。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-red)"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>模仿者 (Mimic)</h3>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>模仿者 (Mimic)</h3>
                 <p>它会记住你的行动轨迹。当白天再次降临，Mimic 会沿着你走过的路线猎杀你。不要以为天亮就安全了。</p>
             </div>
             <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#ccc"><path d="M6.92 5H17.08L19 12L17.08 19H6.92L5 12L6.92 5M19 3H5L3 12L5 21H19L21 12L19 3Z"/><path d="M12 9V7H10V9H8V11H10V13H8V15H10V17H12V15H14V13H12V11H14V9H12Z"/></svg>硬核战斗与格挡</h3>
-                <p>包含塔可、砍刀、武士刀、M9 手枪、M1911 等丰富武器。精准的完美格挡机制，配合体力与疲劳值管理。</p>
-            </div>
-            <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--accent-cyan)"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zM10 4h4v2h-4V4zm10 16H4V8h16v12z"/></svg>背包与合成</h3>
-                <p>10 格随身物品栏，支持长按拖拽。收集资源，合成手电筒、医疗包，甚至召唤陨石雨和空投补给。</p>
-            </div>
-            <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#4CAF50"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>局域网联机</h3>
+                <h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg>局域网联机</h3>
                 <p>支持最多多人局域网联机。与好友共同抵御黑夜，分享资源，但也要小心猪队友的误伤。</p>
-            </div>
-            <div class="card">
-                <h3><svg viewBox="0 0 24 24" fill="currentColor" style="color:#fff"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>移动端深度优化</h3>
-                <p>专为手机端打造的自定义虚拟摇杆，支持锁定视角、跑步、闪避。提供“全加载”与“按需加载”模式，兼顾性能。</p>
             </div>
         </div>
     </section>
 
+    <!-- 深度玩法展示 -->
+    <section id="gameplay" style="background: var(--bg-card); max-width: 100%; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="section-title">深度玩法与战斗</h2>
+            <p class="section-subtitle">刀尖舔血，收集资源，活到最后。</p>
+            
+            <div class="feature-row">
+                <div class="feature-image"></div>
+                <div class="feature-text">
+                    <h3>硬核冷兵器与枪械战斗</h3>
+                    <p>游戏内包含丰富的武器库，从近战的砍刀、武士刀，到中远程的 M9 手枪和 M1911。不同的武器拥有完全不同的攻击前后摇与伤害判定。</p>
+                    <ul class="feature-list">
+                        <li>精准的“完美格挡 (Parry)”系统</li>
+                        <li>体力值与疲劳度双重限制</li>
+                        <li>专属的处决与反击动画</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="feature-row">
+                <div class="feature-image"></div>
+                <div class="feature-text">
+                    <h3>极限生存与背包管理</h3>
+                    <p>10 格随身物品栏，支持长按拖拽合成。在探索中收集散落的资源，合成手电筒、医疗包，甚至召唤空投补给与随机事件。</p>
+                    <ul class="feature-list">
+                        <li>随机触发的“塔可雨”与“医疗空投”</li>
+                        <li>动态的受伤与流血屏幕特效</li>
+                        <li>针对移动端深度优化的虚拟摇杆</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成就陈列室 -->
     <section id="achievements">
         <h2 class="section-title">成就陈列室</h2>
-        <p style="color: var(--text-muted); margin-bottom: 24px; font-size: 0.95rem;">在游戏内解锁成就，挑战极限生存。</p>
+        <p class="section-subtitle">挑战你的极限，解锁稀有成就。</p>
         <div class="achieve-list">
             <div class="achieve-item"><span class="achieve-name rarity-common">初次相遇</span><span class="achieve-desc">第一次遇见 Chain</span></div>
             <div class="achieve-item"><span class="achieve-name rarity-rare">死里逃生</span><span class="achieve-desc">成功脱身</span></div>
             <div class="achieve-item"><span class="achieve-name rarity-rare">快到看不见</span><span class="achieve-desc">连续躲避五次</span></div>
             <div class="achieve-item"><span class="achieve-name rarity-epic">它生气了！</span><span class="achieve-desc">触发第三阶段</span></div>
             <div class="achieve-item"><span class="achieve-name rarity-mystic">超越想象</span><span class="achieve-desc">连续闪避十次</span></div>
+            <div class="achieve-item"><span class="achieve-name rarity-common">幸存者</span><span class="achieve-desc">存活 5 分钟</span></div>
+            <div class="achieve-item"><span class="achieve-name rarity-epic">时间的囚徒</span><span class="achieve-desc">存活 10 分钟</span></div>
         </div>
     </section>
 
-    <section id="download">
+    <!-- 常见问题 FAQ -->
+    <section id="faq" style="background: var(--bg-page); max-width: 100%;">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">常见问题解答</h2>
+            <p class="section-subtitle">遇到困难了？在这里寻找答案。</p>
+            
+            <div class="faq-list">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        如何与朋友进行局域网联机？
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        确保你和朋友处于同一局域网（如连接同一个 WiFi）。在游戏主界面点击“局域网联机”，一台设备选择“创建房间”（作为主机），另一台设备选择“加入房间”并输入主机的 IP 地址即可。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        游戏存档保存在哪里？会丢失吗？
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        存档保存在本地设备的 `user://` 目录下。游戏拥有独立的存档管理器和快速恢复机制，请勿轻易清理应用数据。目前暂不支持云存档同步。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        手机上玩发热卡顿怎么办？
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        游戏内提供了“按需加载”模式，建议在低配手机上开启，以节省内存。同时可以在设置中调低渲染距离，或关闭部分屏幕特效（如低血量屏幕血渍）来提升帧率。
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        遇到 Bug 或有建议如何反馈？
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                    </div>
+                    <div class="faq-answer">
+                        你可以直接在 GitHub 仓库的 Issues 板块提交问题（附上崩溃日志最佳），或者加入玩家交流群直接反馈给开发者。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 社区交流 -->
+    <section id="community">
+        <h2 class="section-title">加入玩家社区</h2>
+        <p class="section-subtitle">获取最新开发进度，寻找联机队友。</p>
+        <div class="community-grid">
+            <div class="community-card">
+                <h3>GitHub 仓库</h3>
+                <p>开源项目，查看源码，提交 Issue 或参与贡献。</p>
+                <a href="https://github.com/robloxdew/chain-game" target="_blank" class="cta-outline" style="border-color: var(--border);">前往 GitHub</a>
+            </div>
+            <div class="community-card">
+                <h3>玩家交流群</h3>
+                <p>加入官方 QQ 群，与大佬探讨战术，获取测试资格。<br><strong>群号：1134861108</strong></p>
+                <!-- 添加了 id 以便 JS 操作 -->
+                <button id="copy-qq-btn" class="cta-button" onclick="copyQQ()" style="width: 100%;">一键复制群号</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 版本库 -->
+    <section id="download" style="border-top: 1px solid var(--border);">
         <h2 class="section-title">版本库与下载</h2>
+        <p class="section-subtitle">选择适合你的平台，立刻开始生存。</p>
         <div id="releases-container">
             <div class="loading-text">正在通过 GitHub API 获取发行版数据...</div>
         </div>
+        
+        <button class="history-toggle-btn" id="history-toggle-btn" style="display: none;">
+            展开历史版本 ▼
+        </button>
+        
+        <div id="history-releases-wrapper"></div>
     </section>
 
     <footer>
         <p>Powered by <span class="studio">露水工作室</span></p>
-        <p style="margin-top: 10px; font-size: 0.8rem; color: rgba(255,255,255,0.3);">&copy; 2024 CHAIN Game. All Rights Reserved.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;">&copy; 2024 CHAIN Game. All Rights Reserved.</p>
     </footer>
 
     <!-- 下载选择弹窗 -->
@@ -452,20 +590,13 @@
             </div>
             
             <div class="modal-scroll-area">
-                <div class="modal-dl-list" id="modal-dl-list">
-                    <!-- 动态注入推荐内容 -->
-                </div>
+                <div class="modal-dl-list" id="modal-dl-list"></div>
                 
-                <!-- 折叠按钮 -->
                 <button class="toggle-others-btn" id="toggle-others-btn" style="display: none;">
                     展开其他系统与源码 ▼
                 </button>
                 
-                <!-- 隐藏区容器 -->
-                <div class="others-wrapper" id="others-wrapper">
-                    <!-- 动态注入其他内容 -->
-                </div>
-
+                <div class="others-wrapper" id="others-wrapper"></div>
                 <a id="modal-fallback-link" class="dl-fallback" style="display: none;" target="_blank">查看此版本所有附件</a>
             </div>
             
@@ -474,6 +605,72 @@
     </div>
 
     <script>
+        // QQ群复制逻辑
+        function copyQQ() {
+            const qq = "1134861108";
+            const btn = document.getElementById('copy-qq-btn');
+            
+            // 优先使用 Clipboard API
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(qq).then(() => {
+                    showCopySuccess(btn);
+                }).catch(() => {
+                    fallbackCopy(qq, btn);
+                });
+            } else {
+                fallbackCopy(qq, btn);
+            }
+        }
+
+        // 兼容老浏览器的兜底复制方法
+        function fallbackCopy(text, btn) {
+            const textArea = document.createElement("textarea");
+            textArea.value = text;
+            textArea.style.position = "absolute";
+            textArea.style.left = "-999999px";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showCopySuccess(btn);
+            } catch (err) {
+                console.error('复制失败', err);
+                alert('复制失败，请手动复制群号：1134861108');
+            }
+            textArea.remove();
+        }
+
+        // 复制成功后的 UI 反馈
+        function showCopySuccess(btn) {
+            const originalText = btn.innerText;
+            btn.innerText = "✅ 已复制群号：1134861108";
+            btn.style.backgroundColor = "var(--success)";
+            btn.style.pointerEvents = "none"; // 防止连点
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.backgroundColor = "";
+                btn.style.pointerEvents = "auto";
+            }, 2000);
+        }
+
+        // FAQ 手风琴逻辑
+        document.querySelectorAll('.faq-question').forEach(item => {
+            item.addEventListener('click', () => {
+                const parent = item.parentElement;
+                const isActive = parent.classList.contains('active');
+                
+                document.querySelectorAll('.faq-item').forEach(faq => {
+                    faq.classList.remove('active');
+                });
+                
+                if (!isActive) {
+                    parent.classList.add('active');
+                }
+            });
+        });
+
+        // 下载核心逻辑
         const GITHUB_OWNER = 'robloxdew';
         const GITHUB_REPO = 'chain-game';
         const API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
@@ -530,7 +727,6 @@
             
             document.getElementById('modal-title').innerText = `下载 ${versionName}`;
 
-            // 重置状态
             list.innerHTML = '';
             othersWrapper.innerHTML = '';
             othersWrapper.classList.remove('show');
@@ -540,7 +736,7 @@
 
             if (!assets || assets.length === 0) {
                 document.getElementById('modal-subtitle').innerText = "请选择适合您设备的版本";
-                list.innerHTML = '<p style="text-align:center; color:var(--text-muted);">此版本暂无可用附件下载。</p>';
+                list.innerHTML = '<p style="text-align:center; color:var(--text-muted); padding: 20px 0;">此版本暂无可用附件下载。</p>';
                 modal.classList.add('active');
                 return;
             }
@@ -557,16 +753,14 @@
                 } else otherFiles.push(asset);
             });
 
-            // 动态设置副标题
             let subTitle = "请选择适合您设备的版本";
             const hasAndroidRec = (deviceType === 'android' && androidFile);
             const hasIOSRec = (deviceType === 'ios' && iosFile);
             if (hasAndroidRec) subTitle = "已为您智能推荐 Android 版本";
             else if (hasIOSRec) subTitle = "已为您智能推荐 iOS 版本";
-            if (isCN) subTitle += " (自动启用国内加速)";
+            if (isCN) subTitle += " (已启用国内加速)";
             document.getElementById('modal-subtitle').innerText = subTitle;
 
-            // 生成卡片
             function createCard(svgIcon, title, asset, isRecommended) {
                 const card = document.createElement('div');
                 card.className = `dl-option-card ${isRecommended ? 'recommended' : ''}`;
@@ -577,7 +771,7 @@
                 const btnText = isCN ? '高速下载' : '立即下载';
 
                 card.innerHTML = `
-                    ${isRecommended ? '<div class="recommend-tag">智能推荐</div>' : ''}
+                    ${isRecommended ? '<div class="recommend-tag">推荐</div>' : ''}
                     <div class="dl-option-left">
                         <div class="dl-option-icon">${svgIcon}</div>
                         <div class="dl-option-info">
@@ -598,33 +792,26 @@
             let allCards = [];
             let recCards = [];
 
-            // 1. 创建所有卡片
             const androidCard = androidFile ? createCard(SVG_ICONS.android, '安卓客户端', androidFile, false) : null;
             const iosCard = iosFile ? createCard(SVG_ICONS.apple, 'iOS/Mac 客户端', iosFile, false) : null;
             const sourceCard = sourceFile ? createCard(SVG_ICONS.source, '游戏源码', sourceFile, false) : null;
 
-            // 2. 判定推荐项
             if (hasAndroidRec && androidCard) {
                 androidCard.classList.add('recommended');
-                androidCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">智能推荐</div>');
+                androidCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
                 recCards.push(androidCard);
             } else if (hasIOSRec && iosCard) {
                 iosCard.classList.add('recommended');
-                iosCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">智能推荐</div>');
+                iosCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
                 recCards.push(iosCard);
             }
 
-            // 3. 汇总所有卡片
             if (androidCard) allCards.push(androidCard);
             if (iosCard) allCards.push(iosCard);
             if (sourceCard) allCards.push(sourceCard);
 
-            // 4. 渲染逻辑
             if (recCards.length > 0) {
-                // 渲染推荐卡片
                 recCards.forEach(c => list.appendChild(c));
-                
-                // 渲染剩余卡片（过滤掉已经推荐的）
                 const restCards = allCards.filter(c => !recCards.includes(c));
                 if (restCards.length > 0) {
                     restCards.forEach(c => othersWrapper.appendChild(c));
@@ -637,18 +824,14 @@
                         } else {
                             othersWrapper.classList.add('show');
                             toggleBtn.innerText = '收起其他版本 ▲';
-                            setTimeout(() => {
-                                othersWrapper.scrollIntoView({ behavior: 'smooth', block: 'end' });
-                            }, 100);
+                            setTimeout(() => { othersWrapper.scrollIntoView({ behavior: 'smooth', block: 'end' }); }, 100);
                         }
                     };
                 }
             } else {
-                // 没有推荐项，全量平铺渲染
                 allCards.forEach(c => list.appendChild(c));
             }
 
-            // 5. 兜底附件
             if (otherFiles.length > 0) {
                 fallbackLink.style.display = 'block';
                 fallbackLink.href = assets[0].browser_download_url.split('/').slice(0, -1).join('/'); 
@@ -671,18 +854,23 @@
         });
 
         async function fetchReleases() {
-            const container = document.getElementById('releases-container');
+            const latestContainer = document.getElementById('releases-container');
+            const historyContainer = document.getElementById('history-releases-wrapper');
+            const historyToggleBtn = document.getElementById('history-toggle-btn');
+
             try {
                 const response = await fetch(API_URL);
                 if (!response.ok) throw new Error(`API 请求失败: ${response.status}`);
                 const releases = await response.json();
 
                 if (releases.length === 0) {
-                    container.innerHTML = '<p style="text-align:center; color:var(--text-muted);">暂无发行版记录。</p>';
+                    latestContainer.innerHTML = '<p style="text-align:center; color:var(--text-muted);">暂无发行版记录。</p>';
                     return;
                 }
 
-                container.innerHTML = ''; 
+                latestContainer.innerHTML = ''; 
+                historyContainer.innerHTML = '';
+
                 if (releases[0] && releases[0].tag_name) {
                     document.getElementById('current-version-tag').innerText = releases[0].tag_name;
                 }
@@ -695,7 +883,6 @@
 
                     const rawBody = release.body ? release.body : '暂无更新日志。';
                     const htmlBody = typeof marked !== 'undefined' ? marked.parse(rawBody) : rawBody;
-
                     const hasAssets = release.assets && release.assets.length > 0;
 
                     box.innerHTML = `
@@ -730,16 +917,38 @@
                         }
                     });
 
-                    if (isLatest) setTimeout(() => content.style.maxHeight = content.scrollHeight + 'px', 100);
-                    container.appendChild(box);
+                    if (isLatest) {
+                        latestContainer.appendChild(box);
+                        setTimeout(() => content.style.maxHeight = content.scrollHeight + 'px', 100);
+                    } else {
+                        historyContainer.appendChild(box);
+                    }
                 });
+
+                if (releases.length > 1) {
+                    historyToggleBtn.style.display = 'flex';
+                    historyToggleBtn.onclick = function() {
+                        const isHidden = historyContainer.style.display === 'none' || historyContainer.style.display === '';
+                        if (isHidden) {
+                            historyContainer.style.display = 'flex';
+                            historyToggleBtn.innerHTML = '收起历史版本 ▲';
+                            setTimeout(() => { historyContainer.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 100);
+                        } else {
+                            historyContainer.style.display = 'none';
+                            historyToggleBtn.innerHTML = '展开历史版本 ▼';
+                            setTimeout(() => { historyToggleBtn.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 100);
+                        }
+                    };
+                } else {
+                    historyToggleBtn.style.display = 'none';
+                }
 
             } catch (error) {
                 console.error("获取 GitHub Release 失败:", error);
-                container.innerHTML = `
-                    <div style="text-align:center; padding: 20px; border: 1px solid var(--accent-red); background: rgba(255,42,85,0.1); border-radius: 8px;">
-                        <p style="color: var(--accent-red); margin-bottom: 10px;">⚠️ 无法加载版本数据</p>
-                        <a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases" target="_blank" class="cta-button" style="margin-top: 15px; font-size: 14px; padding: 10px 20px;">直接前往 GitHub 下载</a>
+                latestContainer.innerHTML = `
+                    <div style="text-align:center; padding: 24px; border: 1px solid #fca5a5; background: #fef2f2; border-radius: 12px;">
+                        <p style="color: var(--danger); margin-bottom: 12px; font-weight: 500;">无法加载版本数据，请检查网络。</p>
+                        <a href="https://github.com/${GITHUB_OWNER}/${GITHUB_REPO}/releases" target="_blank" class="cta-button" style="padding: 8px 20px; font-size: 14px;">前往 GitHub 查看</a>
                     </div>
                 `;
             }
