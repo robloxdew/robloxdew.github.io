@@ -15,7 +15,7 @@
             --bg-card: #ffffff;
             --text-main: #0f172a;
             --text-muted: #64748b;
-            --primary: #2563eb;       /* 更沉稳的蓝色 */
+            --primary: #2563eb;       
             --primary-hover: #1d4ed8;
             --primary-light: #eff6ff; 
             --border: #e2e8f0;
@@ -23,8 +23,6 @@
             --success-bg: #ecfdf5;
             --danger: #dc2626;
             --danger-bg: #fef2f2;
-            --warning: #d97706;
-            --warning-bg: #fffbeb;
             
             --shadow-sm: 0 1px 2px 0 rgba(0,0,0,0.05);
             --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -2px rgba(0,0,0,0.05);
@@ -59,76 +57,48 @@
         }
 
         .logo-group { display: flex; align-items: center; gap: 12px; }
-        .logo {
-            font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--text-main);
-        }
-        .version-tag {
-            font-size: 12px; font-weight: 600; color: var(--primary);
-            background: var(--primary-light); padding: 4px 10px; border-radius: 20px;
-        }
+        .logo { font-size: 22px; font-weight: 800; letter-spacing: 1px; color: var(--text-main); }
+        .version-tag { font-size: 12px; font-weight: 600; color: var(--primary); background: var(--primary-light); padding: 4px 10px; border-radius: 20px; }
 
         nav { display: flex; gap: 32px; }
-        nav a {
-            color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500;
-            transition: color 0.2s;
-        }
+        nav a { color: var(--text-muted); text-decoration: none; font-size: 15px; font-weight: 500; transition: color 0.2s; }
         nav a:hover { color: var(--primary); }
 
         /* ================= 首屏 Hero ================= */
         .hero {
-            min-height: 85vh;
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            text-align: center; padding: 120px 20px 60px;
-            background: radial-gradient(circle at 50% 0%, #e0e7ff 0%, var(--bg-page) 60%);
+            min-height: 85vh; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 120px 20px 60px; background: radial-gradient(circle at 50% 0%, #e0e7ff 0%, var(--bg-page) 60%);
         }
-        .hero h1 {
-            font-size: 5.5rem; font-weight: 800; letter-spacing: -3px;
-            margin-bottom: 24px; color: var(--text-main); line-height: 1.1;
-        }
+        .hero h1 { font-size: 5.5rem; font-weight: 800; letter-spacing: -3px; margin-bottom: 24px; color: var(--text-main); line-height: 1.1; }
         .hero p { font-size: 1.25rem; color: var(--text-muted); max-width: 650px; margin-bottom: 40px; }
         
         .hero-btns { display: flex; gap: 16px; margin-bottom: 60px; }
         
         .cta-button {
-            padding: 14px 36px; font-size: 16px; font-weight: 600;
-            color: #fff; background-color: var(--primary); border: none; border-radius: var(--radius-md);
-            cursor: pointer; transition: all 0.2s;
-            box-shadow: var(--shadow-sm); text-decoration: none;
-            display: inline-block;
+            padding: 14px 36px; font-size: 16px; font-weight: 600; color: #fff; background-color: var(--primary); border: none; border-radius: var(--radius-md);
+            cursor: pointer; transition: all 0.2s; box-shadow: var(--shadow-sm); text-decoration: none; display: inline-block;
         }
         .cta-button:hover { background-color: var(--primary-hover); transform: translateY(-2px); box-shadow: var(--shadow-md); }
         
         .cta-outline {
-            padding: 14px 36px; font-size: 16px; font-weight: 600;
-            color: var(--text-main); background-color: transparent; border: 1px solid var(--border);
-            border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; text-decoration: none;
-            display: inline-block;
+            padding: 14px 36px; font-size: 16px; font-weight: 600; color: var(--text-main); background-color: transparent; border: 1px solid var(--border);
+            border-radius: var(--radius-md); cursor: pointer; transition: all 0.2s; text-decoration: none; display: inline-block;
         }
         .cta-outline:hover { background-color: var(--bg-card); border-color: var(--primary); color: var(--primary); }
 
-        /* 首屏数据面板 */
-        .hero-stats {
-            display: flex; gap: 40px; justify-content: center; border-top: 1px solid var(--border);
-            padding-top: 30px; width: 100%; max-width: 800px;
-        }
+        .hero-stats { display: flex; gap: 40px; justify-content: center; border-top: 1px solid var(--border); padding-top: 30px; width: 100%; max-width: 800px; }
         .stat-item { text-align: center; }
         .stat-val { font-size: 1.5rem; font-weight: 700; color: var(--text-main); }
         .stat-label { font-size: 0.9rem; color: var(--text-muted); margin-top: 4px; }
 
         /* ================= 内容区块通用 ================= */
         section { padding: 100px 20px; max-width: 1100px; margin: 0 auto; }
-        .section-title {
-            font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 40px;
-            display: block; letter-spacing: -0.5px; text-align: center;
-        }
+        .section-title { font-size: 2rem; font-weight: 700; color: var(--text-main); margin-bottom: 40px; display: block; letter-spacing: -0.5px; text-align: center; }
         .section-subtitle { text-align: center; color: var(--text-muted); margin-top: -30px; margin-bottom: 50px; font-size: 1.1rem; }
 
         /* ================= 核心机制卡片 ================= */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
-        .card {
-            background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-sm); transition: all 0.2s;
-        }
+        .card { background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); transition: all 0.2s; }
         .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: #cbd5e1; }
         .card h3 { font-size: 1.2rem; font-weight: 600; color: var(--text-main); margin-bottom: 12px; display: flex; align-items: center; gap: 10px; }
         .card h3 svg { width: 24px; height: 24px; color: var(--primary); }
@@ -141,62 +111,39 @@
         .feature-text h3 { font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; color: var(--text-main); }
         .feature-text p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 20px; }
         
-        /* 特色列表 */
         .feature-list { list-style: none; padding: 0; }
         .feature-list li { position: relative; padding-left: 28px; margin-bottom: 12px; color: var(--text-main); font-weight: 500; }
-        .feature-list li::before {
-            content: '✓'; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: bold;
-        }
+        .feature-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--primary); font-weight: bold; }
 
         .feature-image {
             flex: 1; height: 350px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-xl);
             display: flex; justify-content: center; align-items: center; box-shadow: var(--shadow-sm);
             background-image: linear-gradient(45deg, #f1f5f9 25%, transparent 25%), linear-gradient(-45deg, #f1f5f9 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #f1f5f9 75%), linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
-            background-size: 20px 20px;
-            background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
-            color: var(--text-muted); font-weight: 600; font-size: 1.2rem;
-            position: relative; overflow: hidden;
+            background-size: 20px 20px; background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+            color: var(--text-muted); font-weight: 600; font-size: 1.2rem; position: relative; overflow: hidden;
         }
-        .feature-image::after {
-            content: '游戏实机画面占位'; position: absolute; background: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 20px;
-        }
+        .feature-image::after { content: '游戏实机画面占位'; position: absolute; background: rgba(255,255,255,0.8); padding: 8px 16px; border-radius: 20px; }
 
         /* ================= 常见问题 FAQ ================= */
         .faq-list { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-        .faq-item {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md);
-            overflow: hidden;
-        }
-        .faq-question {
-            padding: 20px; font-weight: 600; font-size: 1.05rem; cursor: pointer;
-            display: flex; justify-content: space-between; align-items: center;
-            transition: background 0.2s;
-        }
+        .faq-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+        .faq-question { padding: 20px; font-weight: 600; font-size: 1.05rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
         .faq-question:hover { background: var(--bg-page); }
-        .faq-answer {
-            padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
-            color: var(--text-muted); font-size: 0.95rem; line-height: 1.7;
-        }
+        .faq-answer { padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; }
         .faq-item.active .faq-answer { padding: 0 20px 20px; max-height: 300px; }
         .faq-item.active .faq-question svg { transform: rotate(180deg); }
         .faq-question svg { width: 20px; height: 20px; color: var(--text-muted); transition: transform 0.3s; }
 
         /* ================= 社区交流 ================= */
         .community-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .community-card {
-            background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg);
-            text-align: center; box-shadow: var(--shadow-sm);
-        }
+        .community-card { background: var(--bg-card); padding: 32px; border: 1px solid var(--border); border-radius: var(--radius-lg); text-align: center; box-shadow: var(--shadow-sm); }
         .community-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 12px; }
         .community-card p { color: var(--text-muted); margin-bottom: 24px; }
         .community-card .cta-button { width: 100%; display: block; }
 
         /* ================= 成就陈列室 ================= */
         .achieve-list { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-        .achieve-item {
-            background: var(--bg-card); padding: 10px 20px; border-radius: 30px; border: 1px solid var(--border);
-            display: flex; align-items: center; transition: all 0.2s; box-shadow: var(--shadow-sm);
-        }
+        .achieve-item { background: var(--bg-card); padding: 10px 20px; border-radius: 30px; border: 1px solid var(--border); display: flex; align-items: center; transition: all 0.2s; box-shadow: var(--shadow-sm); }
         .achieve-item:hover { border-color: var(--primary); background: var(--primary-light); transform: scale(1.05); }
         .achieve-name { font-weight: 600; margin-right: 10px; font-size: 0.95rem; }
         .achieve-desc { font-size: 0.85rem; color: var(--text-muted); }
@@ -209,32 +156,19 @@
         /* ================= 版本库区域 ================= */
         #releases-container, #history-releases-wrapper { display: flex; flex-direction: column; gap: 16px; }
         
-        .release-box {
-            background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg);
-            position: relative; overflow: hidden; transition: all 0.3s ease; box-shadow: var(--shadow-sm);
-        }
+        .release-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); position: relative; overflow: hidden; transition: all 0.3s ease; box-shadow: var(--shadow-sm); }
         .release-box:hover { box-shadow: var(--shadow-md); border-color: #cbd5e1; }
         .release-box.latest { border-color: #bfdbfe; border-width: 2px; }
         
-        .latest-badge {
-            position: absolute; top: 24px; right: 180px; background: var(--primary-light); color: var(--primary);
-            padding: 4px 12px; font-size: 12px; font-weight: 600; border-radius: 20px;
-        }
+        .latest-badge { position: absolute; top: 24px; right: 180px; background: var(--primary-light); color: var(--primary); padding: 4px 12px; font-size: 12px; font-weight: 600; border-radius: 20px; }
 
-        .release-header {
-            padding: 24px; display: flex; justify-content: space-between; align-items: center;
-            cursor: pointer; user-select: none; flex-wrap: wrap; gap: 15px;
-        }
+        .release-header { padding: 24px; display: flex; justify-content: space-between; align-items: center; cursor: pointer; user-select: none; flex-wrap: wrap; gap: 15px; }
         .release-title-group { display: flex; align-items: baseline; gap: 12px; }
         .release-title { font-size: 1.3rem; color: var(--text-main); font-weight: 700; }
         .release-date { color: var(--text-muted); font-size: 0.85rem; }
         .release-actions { display: flex; align-items: center; gap: 16px; }
 
-        .header-dl-btn {
-            background: var(--primary-light); color: var(--primary); border: none;
-            padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;
-            cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s;
-        }
+        .header-dl-btn { background: var(--primary-light); color: var(--primary); border: none; padding: 8px 20px; border-radius: 20px; font-weight: 600; font-size: 0.9rem; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: all 0.2s; }
         .header-dl-btn:hover { background: var(--primary); color: #fff; }
         .header-dl-btn svg { width: 16px; height: 16px; fill: currentColor; }
 
@@ -245,13 +179,7 @@
         .release-content-inner { padding: 24px; border-top: 1px solid var(--border); }
 
         #history-releases-wrapper { display: none; margin-top: 16px; }
-        
-        .history-toggle-btn {
-            width: 100%; padding: 16px; margin-top: 24px;
-            background: var(--bg-card); border: 1px solid var(--border);
-            color: var(--text-main); border-radius: var(--radius-lg); font-weight: 600; font-size: 1rem;
-            cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px;
-        }
+        .history-toggle-btn { width: 100%; padding: 16px; margin-top: 24px; background: var(--bg-card); border: 1px solid var(--border); color: var(--text-main); border-radius: var(--radius-lg); font-weight: 600; font-size: 1rem; cursor: pointer; transition: all 0.2s; display: flex; justify-content: center; align-items: center; gap: 8px; }
         .history-toggle-btn:hover { background: #f1f5f9; border-color: #cbd5e1; }
 
         /* ================= Markdown 样式 ================= */
@@ -271,19 +199,10 @@
         .markdown-body img { max-width: 100%; border-radius: 8px; display: block; margin: 16px 0; }
 
         /* ================= 下载弹窗 ================= */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4);
-            backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center;
-            z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px;
-        }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; visibility: hidden; transition: all 0.3s ease; padding: 20px; }
         .modal-overlay.active { opacity: 1; visibility: visible; }
         
-        .modal-content {
-            background: var(--bg-card); border-radius: var(--radius-xl);
-            width: 100%; max-width: 540px; max-height: 90vh; display: flex; flex-direction: column; padding: 32px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-            transform: translateY(20px) scale(0.98); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-        }
+        .modal-content { background: var(--bg-card); border-radius: var(--radius-xl); width: 100%; max-width: 540px; max-height: 90vh; display: flex; flex-direction: column; padding: 32px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transform: translateY(20px) scale(0.98); transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .modal-overlay.active .modal-content { transform: translateY(0) scale(1); }
         
         .modal-header { flex-shrink: 0; margin-bottom: 24px; }
@@ -294,26 +213,15 @@
         .modal-dl-list { display: flex; flex-direction: column; gap: 12px; }
 
         /* 下载卡片 */
-        .dl-option-card {
-            display: flex; align-items: center; justify-content: space-between; background: var(--bg-card);
-            border: 1px solid var(--border); padding: 16px 20px; border-radius: var(--radius-md); 
-            transition: all 0.2s; flex-wrap: wrap; gap: 16px; position: relative;
-        }
+        .dl-option-card { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); border: 1px solid var(--border); padding: 16px 20px; border-radius: var(--radius-md); transition: all 0.2s; flex-wrap: wrap; gap: 16px; position: relative; }
         .dl-option-card:hover { border-color: #cbd5e1; box-shadow: var(--shadow-sm); }
         .dl-option-card.recommended { border-color: var(--success); background: var(--success-bg); }
         
-        .recommend-tag {
-            position: absolute; top: -10px; right: 16px; background: var(--success); color: #fff;
-            font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px;
-        }
+        .recommend-tag { position: absolute; top: -10px; right: 16px; background: var(--success); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 20px; }
         .dl-option-card.recommended .dl-option-icon { color: var(--success); background: #fff; border-color: var(--success); }
 
         .dl-option-left { display: flex; align-items: center; gap: 16px; flex: 1; min-width: 200px; }
-        .dl-option-icon {
-            width: 44px; height: 44px; display: flex; justify-content: center; align-items: center;
-            border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-page);
-            flex-shrink: 0; color: var(--text-muted);
-        }
+        .dl-option-icon { width: 44px; height: 44px; display: flex; justify-content: center; align-items: center; border-radius: var(--radius-md); border: 1px solid var(--border); background: var(--bg-page); flex-shrink: 0; color: var(--text-muted); }
         .dl-option-icon svg { width: 24px; height: 24px; fill: currentColor; }
 
         .dl-option-info { display: flex; flex-direction: column; }
@@ -326,22 +234,14 @@
         .dl-option-size { font-size: 0.8rem; color: var(--text-muted); background: var(--bg-page); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
         .dl-btn-group { display: flex; gap: 8px; flex: 1; justify-content: flex-end; }
         
-        .dl-action-btn {
-            display: flex; align-items: center; justify-content: center; gap: 6px; 
-            padding: 10px 20px; border-radius: 20px; white-space: nowrap; font-size: 0.9rem; font-weight: 600; 
-            text-decoration: none; transition: all 0.2s; background: var(--primary); color: #fff;
-        }
+        .dl-action-btn { display: flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 20px; border-radius: 20px; white-space: nowrap; font-size: 0.9rem; font-weight: 600; text-decoration: none; transition: all 0.2s; background: var(--primary); color: #fff; }
         .dl-action-btn:hover { background: var(--primary-hover); transform: translateY(-1px); }
         .dl-action-btn svg { width: 16px; height: 16px; fill: currentColor; }
         
         .dl-option-card.recommended .dl-action-btn { background: var(--success); }
         .dl-option-card.recommended .dl-action-btn:hover { background: #047857; }
 
-        .toggle-others-btn {
-            background: transparent; border: 1px dashed var(--border); color: var(--text-muted);
-            padding: 12px; border-radius: var(--radius-md); margin-top: 16px; cursor: pointer;
-            font-size: 0.9rem; font-weight: 500; transition: all 0.2s; text-align: center; width: 100%;
-        }
+        .toggle-others-btn { background: transparent; border: 1px dashed var(--border); color: var(--text-muted); padding: 12px; border-radius: var(--radius-md); margin-top: 16px; cursor: pointer; font-size: 0.9rem; font-weight: 500; transition: all 0.2s; text-align: center; width: 100%; }
         .toggle-others-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
 
         .others-wrapper { display: none; flex-direction: column; gap: 12px; margin-top: 12px; animation: fadeIn 0.3s ease; }
@@ -351,11 +251,7 @@
         .dl-fallback { font-size: 0.85rem; color: var(--text-muted); text-decoration: none; margin-top: 20px; display: block; text-align: center; }
         .dl-fallback:hover { color: var(--primary); text-decoration: underline; }
 
-        .modal-close {
-            flex-shrink: 0; display: block; margin: 0 auto; background: var(--bg-page); border: none;
-            color: var(--text-main); padding: 12px 40px; border-radius: 30px; cursor: pointer; 
-            transition: all 0.2s; font-weight: 600; width: 100%; font-size: 1rem;
-        }
+        .modal-close { flex-shrink: 0; display: block; margin: 0 auto; background: var(--bg-page); border: none; color: var(--text-main); padding: 12px 40px; border-radius: 30px; cursor: pointer; transition: all 0.2s; font-weight: 600; width: 100%; font-size: 1rem; }
         .modal-close:hover { background: #e2e8f0; }
 
         .loading-text { text-align: center; color: var(--text-muted); padding: 40px; font-size: 1rem; }
@@ -555,7 +451,6 @@
             <div class="community-card">
                 <h3>玩家交流群</h3>
                 <p>加入官方 QQ 群，与大佬探讨战术，获取测试资格。<br><strong>群号：1134861108</strong></p>
-                <!-- 添加了 id 以便 JS 操作 -->
                 <button id="copy-qq-btn" class="cta-button" onclick="copyQQ()" style="width: 100%;">一键复制群号</button>
             </div>
         </div>
@@ -610,19 +505,13 @@
             const qq = "1134861108";
             const btn = document.getElementById('copy-qq-btn');
             
-            // 优先使用 Clipboard API
             if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(qq).then(() => {
-                    showCopySuccess(btn);
-                }).catch(() => {
-                    fallbackCopy(qq, btn);
-                });
+                navigator.clipboard.writeText(qq).then(() => { showCopySuccess(btn); }).catch(() => { fallbackCopy(qq, btn); });
             } else {
                 fallbackCopy(qq, btn);
             }
         }
 
-        // 兼容老浏览器的兜底复制方法
         function fallbackCopy(text, btn) {
             const textArea = document.createElement("textarea");
             textArea.value = text;
@@ -640,13 +529,11 @@
             textArea.remove();
         }
 
-        // 复制成功后的 UI 反馈
         function showCopySuccess(btn) {
             const originalText = btn.innerText;
             btn.innerText = "✅ 已复制群号：1134861108";
             btn.style.backgroundColor = "var(--success)";
-            btn.style.pointerEvents = "none"; // 防止连点
-            
+            btn.style.pointerEvents = "none";
             setTimeout(() => {
                 btn.innerText = originalText;
                 btn.style.backgroundColor = "";
@@ -659,14 +546,8 @@
             item.addEventListener('click', () => {
                 const parent = item.parentElement;
                 const isActive = parent.classList.contains('active');
-                
-                document.querySelectorAll('.faq-item').forEach(faq => {
-                    faq.classList.remove('active');
-                });
-                
-                if (!isActive) {
-                    parent.classList.add('active');
-                }
+                document.querySelectorAll('.faq-item').forEach(faq => { faq.classList.remove('active'); });
+                if (!isActive) { parent.classList.add('active'); }
             });
         });
 
@@ -697,6 +578,7 @@
             download: `<svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>`,
             android: `<svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.27.06-.61-.22-.76-.27-.15-.61-.06-.76.22l-1.87 3.23C15.22 8.36 13.68 8 12 8s-3.22.36-4.59.99L5.54 5.76c-.15-.28-.49-.37-.76-.22-.28.15-.38.49-.22.76l1.84 3.18C3.75 11.35 2 14.06 2 17.2h20c0-3.14-1.75-5.85-4.4-7.72zM7 15c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm10 0c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1z"/></svg>`,
             apple: `<svg viewBox="0 0 24 24"><path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.53 4.08zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/></svg>`,
+            windows: `<svg viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>`,
             source: `<svg viewBox="0 0 24 24"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg>`,
             file: `<svg viewBox="0 0 24 24"><path d="M6 2c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6H6zm7 7V3.5L18.5 9H13z"/></svg>`
         };
@@ -741,23 +623,43 @@
                 return;
             }
 
-            let iosFile = null, androidFile = null, sourceFile = null, otherFiles = [];
+            let iosFile = null, androidFile = null, win64File = null, win32File = null, sourceFile = null, otherFiles = [];
 
             assets.forEach(asset => {
                 const name = asset.name.toLowerCase();
-                if (name.endsWith('.ipa')) iosFile = asset;
-                else if (name.endsWith('.apk')) androidFile = asset;
-                else if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z')) {
-                    if (!sourceFile) sourceFile = asset;
-                    else otherFiles.push(asset);
-                } else otherFiles.push(asset);
+                if (name.endsWith('.ipa')) {
+                    iosFile = asset;
+                } else if (name.endsWith('.apk')) {
+                    androidFile = asset;
+                } else if (name.endsWith('.zip') || name.endsWith('.rar') || name.endsWith('.7z') || name.endsWith('.exe')) {
+                    if (name.includes('win') || name.includes('x86')) {
+                        if (name.includes('64') || name.includes('x64')) {
+                            win64File = asset;
+                        } else if (name.includes('32') || (name.includes('x86') && !name.includes('64'))) {
+                            win32File = asset;
+                        } else {
+                            if (!win64File) win64File = asset;
+                            else otherFiles.push(asset);
+                        }
+                    } else {
+                        if (!sourceFile) sourceFile = asset;
+                        else otherFiles.push(asset);
+                    }
+                } else {
+                    otherFiles.push(asset);
+                }
             });
 
+            // 智能推荐判定
             let subTitle = "请选择适合您设备的版本";
             const hasAndroidRec = (deviceType === 'android' && androidFile);
             const hasIOSRec = (deviceType === 'ios' && iosFile);
+            const hasWinRec = (deviceType === 'pc' && (win64File || win32File));
+            
             if (hasAndroidRec) subTitle = "已为您智能推荐 Android 版本";
             else if (hasIOSRec) subTitle = "已为您智能推荐 iOS 版本";
+            else if (hasWinRec) subTitle = "已为您智能推荐 Windows 版本";
+            
             if (isCN) subTitle += " (已启用国内加速)";
             document.getElementById('modal-subtitle').innerText = subTitle;
 
@@ -792,10 +694,14 @@
             let allCards = [];
             let recCards = [];
 
+            // 生成所有卡片
             const androidCard = androidFile ? createCard(SVG_ICONS.android, '安卓客户端', androidFile, false) : null;
             const iosCard = iosFile ? createCard(SVG_ICONS.apple, 'iOS/Mac 客户端', iosFile, false) : null;
+            const win64Card = win64File ? createCard(SVG_ICONS.windows, 'Windows 64位客户端', win64File, false) : null;
+            const win32Card = win32File ? createCard(SVG_ICONS.windows, 'Windows 32位客户端', win32File, false) : null;
             const sourceCard = sourceFile ? createCard(SVG_ICONS.source, '游戏源码', sourceFile, false) : null;
 
+            // 判定推荐卡片
             if (hasAndroidRec && androidCard) {
                 androidCard.classList.add('recommended');
                 androidCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
@@ -804,10 +710,24 @@
                 iosCard.classList.add('recommended');
                 iosCard.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
                 recCards.push(iosCard);
+            } else if (hasWinRec) {
+                // 如果是 Windows 访问，将 64 位和 32 位都加入推荐列表
+                if (win64Card) {
+                    win64Card.classList.add('recommended');
+                    win64Card.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
+                    recCards.push(win64Card);
+                }
+                if (win32Card) {
+                    win32Card.classList.add('recommended');
+                    win32Card.insertAdjacentHTML('afterbegin', '<div class="recommend-tag">推荐</div>');
+                    recCards.push(win32Card);
+                }
             }
 
             if (androidCard) allCards.push(androidCard);
             if (iosCard) allCards.push(iosCard);
+            if (win64Card) allCards.push(win64Card);
+            if (win32Card) allCards.push(win32Card);
             if (sourceCard) allCards.push(sourceCard);
 
             if (recCards.length > 0) {
