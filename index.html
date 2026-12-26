@@ -707,7 +707,7 @@
             { name: 'ghproxy.net', prefix: 'https://ghproxy.net/' },
             { name: 'slink.ltd', prefix: 'https://slink.ltd/' }
         ];
-        const MIRROR_KEY = 'chain_mirror_choice';
+        const MIRROR_KEY = 'chain_mirror_v2';
         const PROBE_PATH = 'robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz';
 
         function getMirrorChoice() {
@@ -1114,8 +1114,8 @@
                         setMirrorChoice(best.prefix);
                         if (status) status.textContent = '已选最快线路：' + mirrorName(best.prefix) + '（首包 ' + Math.round(best.ms) + ' ms）';
                     } else {
-                        if (status) status.textContent = '镜像都没测通，已切回 GitHub 直连';
-                        setMirrorChoice('direct');
+                        if (status) status.textContent = '镜像都没测通，本次先用 GitHub 直连';
+                        setMirrorChoice('auto');
                     }
                     refreshMirrorUI();
                     resolve(best.prefix);
