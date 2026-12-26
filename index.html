@@ -275,6 +275,14 @@
         .lite-mirror { font-size: 0.72rem; color: var(--text-muted); text-decoration: none; }
         .lite-mirror:hover { color: var(--primary); text-decoration: underline; }
         .lite-note { margin-top: 20px; font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; }
+        .mirror-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 18px; }
+        .mirror-bar-title { font-size: 0.88rem; font-weight: 600; color: var(--text-main); }
+        .mirror-select { font-family: inherit; font-size: 0.86rem; color: var(--text-main); background: var(--bg-page); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; cursor: pointer; max-width: 240px; }
+        .mirror-select:focus { outline: 2px solid var(--primary-light); border-color: var(--primary); }
+        .mirror-probe { font-family: inherit; font-size: 0.86rem; font-weight: 600; color: var(--primary); background: var(--primary-light); border: 1px solid transparent; border-radius: 8px; padding: 7px 14px; cursor: pointer; transition: all 0.2s; }
+        .mirror-probe:hover { background: #dbeafe; }
+        .mirror-probe:disabled { opacity: 0.6; cursor: default; }
+        .mirror-status { font-size: 0.78rem; color: var(--text-muted); }
         @media (max-width: 768px) {
             .lite-grid { grid-template-columns: 1fr; }
             .lite-hero { padding: 20px; }
@@ -494,6 +502,13 @@
             <a href="https://robloxdew.dpdns.org/" target="_blank" rel="noopener" class="cta-button">立即开玩</a>
         </div>
 
+        <div class="mirror-bar">
+            <span class="mirror-bar-title">下载线路</span>
+            <select id="mirror-select" class="mirror-select"></select>
+            <button id="mirror-probe" class="mirror-probe" type="button">自动测速</button>
+            <span id="mirror-status" class="mirror-status">正在后台测速…</span>
+        </div>
+
         <h3 class="lite-sub">CHAIN Lite v2.5.6 下载</h3>
         <div class="lite-grid">
             <div class="lite-card">
@@ -506,7 +521,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_64.zip" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_64.zip" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_64.zip" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_64.zip" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
             <div class="lite-card">
@@ -519,7 +534,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_32.zip" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_32.zip" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_32.zip" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-windows-x86_32.zip" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
             <div class="lite-card">
@@ -532,7 +547,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-x86_64.tar.gz" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-x86_64.tar.gz" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-x86_64.tar.gz" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-x86_64.tar.gz" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
             <div class="lite-card">
@@ -545,7 +560,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
             <div class="lite-card">
@@ -558,7 +573,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.apk" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.apk" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.apk" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.apk" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
             <div class="lite-card">
@@ -571,7 +586,7 @@
                 </div>
                 <div class="lite-card-actions">
                     <a class="lite-dl" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.ipa" target="_blank" rel="noopener">下载</a>
-                    <a class="lite-mirror" href="https://ghfast.top/https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.ipa" target="_blank" rel="noopener">国内加速</a>
+                    <a class="lite-mirror js-mirror" href="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.ipa" data-src="https://github.com/robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite.ipa" target="_blank" rel="noopener">镜像下载</a>
                 </div>
             </div>
         </div>
@@ -579,7 +594,7 @@
         <p class="lite-note">
             · Linux 版为 <code>.tar.gz</code>，解压后 <code>chmod +x</code> 再运行 <code>./chain.x86_64</code>（arm64 为 <code>./chain.arm64</code>）。<br>
             · iOS 的 <code>.ipa</code> 是未签名包，需要自备签名工具（Sideloadly / SideStore 之类）安装。<br>
-            · 国内直连 GitHub 慢的话，点卡片下方的「国内加速」走镜像。<br>
+            · 默认自动测速挑选最快的镜像线路，也可以手动指定或切回 GitHub 直连（选择会记住）。<br>
             · 完整版（未压缩资源）仍在下方版本库中提供。
         </p>
     </section>
@@ -683,7 +698,39 @@
         const GITHUB_OWNER = 'robloxdew';
         const GITHUB_REPO = 'chain-game';
         const API_URL = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/releases`;
-        const MIRROR_PREFIX = 'https://ghfast.top/';
+        // 国内镜像站：客户端测速后择快使用
+        const GITHUB_MIRRORS = [
+            { name: 'gh-proxy.org', prefix: 'https://gh-proxy.org/' },
+            { name: 'gh-proxy.com', prefix: 'https://gh-proxy.com/' },
+            { name: 'gh-proxy.cn', prefix: 'https://gh-proxy.cn/' },
+            { name: 'gh.monlor.com', prefix: 'https://gh.monlor.com/' },
+            { name: 'ghproxy.net', prefix: 'https://ghproxy.net/' },
+            { name: 'slink.ltd', prefix: 'https://slink.ltd/' }
+        ];
+        const MIRROR_KEY = 'chain_mirror_choice';
+        const PROBE_PATH = 'robloxdew/chain-game-lite/releases/download/lite-v2.5.6/chain-lite-linux-arm64.tar.gz';
+
+        function getMirrorChoice() {
+            try { return localStorage.getItem(MIRROR_KEY) || 'auto'; } catch (e) { return 'auto'; }
+        }
+        function setMirrorChoice(v) {
+            try { localStorage.setItem(MIRROR_KEY, v); } catch (e) {}
+        }
+        function mirrorPrefix(key) {
+            if (!key || key === 'auto' || key === 'direct') return null;
+            const hit = GITHUB_MIRRORS.find(m => m.prefix === key);
+            return hit ? hit.prefix : null;
+        }
+        function applyMirror(url, key) {
+            const p = mirrorPrefix(key);
+            return p ? p + url : url;
+        }
+        function mirrorName(key) {
+            if (!key || key === 'auto') return '自动测速';
+            if (key === 'direct') return 'GitHub 直连';
+            const hit = GITHUB_MIRRORS.find(m => m.prefix === key);
+            return hit ? hit.name : '自动测速';
+        }
 
         function getDeviceType() {
             const ua = navigator.userAgent.toLowerCase();
@@ -805,9 +852,9 @@
                 card.className = `dl-option-card ${isRecommended ? 'recommended' : ''}`;
                 
                 const githubUrl = asset.browser_download_url;
-                const mirrorUrl = `${MIRROR_PREFIX}${githubUrl}`;
-                const finalUrl = isCN ? mirrorUrl : githubUrl;
-                const btnText = isCN ? '高速下载' : '立即下载';
+                const mirrorKey = getMirrorChoice();
+                const finalUrl = isCN ? applyMirror(githubUrl, mirrorKey) : githubUrl;
+                const btnText = (isCN && mirrorPrefix(mirrorKey)) ? '高速下载' : '立即下载';
 
                 card.innerHTML = `
                     ${isRecommended ? '<div class="recommend-tag">推荐</div>' : ''}
@@ -1016,6 +1063,99 @@
         }
 
         document.addEventListener('DOMContentLoaded', fetchReleases);
+
+        // ================= 镜像线路：测速与绑定 =================
+        function refreshMirrorUI() {
+            const sel = document.getElementById('mirror-select');
+            if (!sel) return;
+            const cur = getMirrorChoice();
+            sel.innerHTML = '';
+            const opts = [{ v: 'auto', t: '自动测速（推荐）' }, { v: 'direct', t: 'GitHub 直连' }]
+                .concat(GITHUB_MIRRORS.map(m => ({ v: m.prefix, t: m.name })));
+            opts.forEach(o => {
+                const el = document.createElement('option');
+                el.value = o.v;
+                const ms = o.v === 'direct' ? null : (mirrorLatency[o.v] || null);
+                el.textContent = o.t + (ms ? ' · ' + Math.round(ms) + ' ms' : '');
+                if ((cur === 'auto' && o.v === 'auto') || cur === o.v) el.selected = true;
+                sel.appendChild(el);
+            });
+            const status = document.getElementById('mirror-status');
+            if (status && !status.dataset.busy) status.textContent = '当前线路：' + mirrorName(cur);
+            document.querySelectorAll('.js-mirror').forEach(a => {
+                const src = a.dataset.src || a.href;
+                a.href = applyMirror(src, cur);
+                a.textContent = mirrorPrefix(cur) ? '镜像下载 · ' + mirrorName(cur) : '镜像下载';
+            });
+        }
+
+        let mirrorLatency = {};
+
+        function probeMirrors() {
+            return new Promise(resolve => {
+                const status = document.getElementById('mirror-status');
+                const btn = document.getElementById('mirror-probe');
+                if (status) { status.dataset.busy = '1'; status.textContent = '正在测速…'; }
+                if (btn) btn.disabled = true;
+
+                let finished = false;
+                const best = { prefix: null, ms: Infinity };
+                const record = (m, ms) => {
+                    mirrorLatency[m.prefix] = ms;
+                    if (ms < best.ms) { best.ms = ms; best.prefix = m.prefix; }
+                    refreshMirrorUI();
+                };
+                const finish = () => {
+                    if (finished) return;
+                    finished = true;
+                    if (btn) btn.disabled = false;
+                    if (status) delete status.dataset.busy;
+                    if (best.prefix) {
+                        setMirrorChoice(best.prefix);
+                        if (status) status.textContent = '最快线路：' + mirrorName(best.prefix) + '（' + Math.round(best.ms) + ' ms）';
+                    } else {
+                        if (status) status.textContent = '测速失败，保持 GitHub 直连';
+                        setMirrorChoice('direct');
+                    }
+                    refreshMirrorUI();
+                    resolve(best.prefix);
+                };
+
+                const probes = GITHUB_MIRRORS.map(m => new Promise(done => {
+                    const ctrl = new AbortController();
+                    const timer = setTimeout(() => { ctrl.abort(); done(); }, 8000);
+                    const t0 = performance.now();
+                    fetch(m.prefix + PROBE_PATH, {
+                        method: 'GET',
+                        mode: 'cors',
+                        cache: 'no-store',
+                        headers: { 'Range': 'bytes=0-65535' },
+                        signal: ctrl.signal
+                    }).then(res => {
+                        clearTimeout(timer);
+                        if (res.ok || res.status === 206) {
+                            record(m, performance.now() - t0);
+                            try { res.body && res.body.cancel(); } catch (e) {}
+                        }
+                        done();
+                    }).catch(() => { clearTimeout(timer); done(); });
+                }));
+
+                Promise.all(probes).then(finish);
+                setTimeout(finish, 8500);
+            });
+        }
+
+        function initMirrorUI() {
+            const sel = document.getElementById('mirror-select');
+            const btn = document.getElementById('mirror-probe');
+            if (!sel) return;
+            refreshMirrorUI();
+            sel.addEventListener('change', () => { setMirrorChoice(sel.value); refreshMirrorUI(); });
+            btn.addEventListener('click', () => probeMirrors());
+            if (getMirrorChoice() === 'auto') probeMirrors();
+        }
+        initMirrorUI();
     </script>
 </body>
 </html>
